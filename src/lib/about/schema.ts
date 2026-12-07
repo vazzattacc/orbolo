@@ -1,66 +1,30 @@
 import { z } from "astro/zod";
+import { closing, internalHref, localizedIds, photoRef, text } from "@/lib/shared/schemas";
 
-/**
- * About Us page content. Sources: .specify/references/orbolo_storyline.md,
- * orbolo_ecosystem_protocol.md and remote_rancher.md §1–4, filtered through
- * the brief's language rules (Orbolo facilitates and trades; it never takes
- * the money) and banned-word list.
- */
-const labelledLine = z.object({
-  label: z.string().min(1),
-  body: z.string().min(1),
-});
+const chapter = z.object({ heading: text, body: text, photo: photoRef.optional() });
 
+/** About (deck §5; specs/006-site-restructure/data-model.md §2). */
 export const aboutPageSchema = z.object({
-  id: z.enum(["about", "about-es"]),
-
-  hero: z.object({
-    lede: z.string().min(1),
+  id: localizedIds("about"),
+  hero: z.object({ headline: text, subline: text, photo: photoRef }),
+  ch1: chapter,
+  ch2: chapter.extend({ quote: z.object({ text, attribution: text }) }),
+  ch3: chapter.extend({ amazon: text }),
+  ch4: chapter,
+  pillars: z.object({
+    heading: text,
+    intro: text,
+    /** Capital, Production, Markets, Education – in that order (FR-ABOUT-002). */
+    parts: z.array(z.object({ label: text, href: internalHref })).length(4),
   }),
-
-  story: z.object({
-    heading: z.string().min(1),
-    paragraphs: z.array(z.string().min(1)).min(1),
+  principles: z.object({ heading: text, body: text }),
+  team: z.object({ heading: text, intro: text }),
+  partners: z.object({ heading: text, body: text }),
+  glossary: z.object({
+    heading: text,
+    items: z.array(z.object({ term: text, definition: text })).length(6),
   }),
-
-  oldIdea: z.object({
-    heading: z.string().min(1),
-    paragraphs: z.array(z.string().min(1)).min(1),
-  }),
-
-  howTheGroupWorks: z.object({
-    heading: z.string().min(1),
-    roles: z.array(labelledLine).min(1),
-  }),
-
-  principles: z.object({
-    heading: z.string().min(1),
-    items: z.array(labelledLine).min(1),
-  }),
-
-  whyParaguay: z.object({
-    heading: z.string().min(1),
-    body: z.string().min(1),
-  }),
-
-  whereWeAre: z.object({
-    heading: z.string().min(1),
-    animalCountMetricKey: z.string().min(1),
-    gappHectaresMetricKey: z.string().min(1),
-    building: z.array(z.string().min(1)),
-    notYet: z.array(z.string().min(1)),
-  }),
-
-  faq: z.object({
-    heading: z.string().min(1),
-    items: z.array(z.object({ question: z.string().min(1), answer: z.string().min(1) })).min(1),
-  }),
-
-  closing: z.object({
-    heading: z.string().min(1),
-    body: z.string().min(1),
-    ctas: z.array(z.object({ label: z.string().min(1), href: z.string().min(1) })).min(1),
-  }),
+  closing,
 });
 
 export type AboutPage = z.infer<typeof aboutPageSchema>;

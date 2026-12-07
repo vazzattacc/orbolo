@@ -1,0 +1,59 @@
+---
+/**
+ * "The projects" (FR-OPP-001…006): five cards and the "More ideas" fold.
+ * The section's id is the target of both "See the projects" links. When the
+ * forms send, the section carries where the counts are read and the
+ * threshold; src/scripts/counter.ts fills in each card's line (FR-OPP-004).
+ */
+import Disclosure from "@/components/ui/Disclosure.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { useI18n } from "@/i18n";
+import { getProjects } from "@/lib/projects/projects-repository";
+import { countsUrl } from "@/lib/projects/counter";
+import { getFormGate } from "@/lib/forms/forms-repository";
+import { getInterestThreshold } from "@/lib/settings/settings-repository";
+import type { OpportunitiesPage } from "@/lib/opportunities/schema";
+
+interface Props {
+  roadmap: OpportunitiesPage["roadmap"];
+}
+
+const { roadmap } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const projects = await getProjects(locale);
+const gate = await getFormGate();
+const threshold = await getInterestThreshold();
+---
+
+<section
+  id="projects"
+  class="sec sec--rule projects"
+  aria-labelledby="projects-heading"
+  data-section="projects"
+  data-counts-url={gate.sends ? countsUrl(gate.endpoint) : undefined}
+  data-threshold={threshold}
+  data-first={roadmap.button.first}
+  data-count={roadmap.button.count}
+>
+  <h2 id="projects-heading" class="h2 t-lime" data-split>
+    {roadmap.heading}
+  </h2>
+  <ul class="projects__list" role="list" data-reveal-group>
+    {projects.map((project) => (
+      <ProjectCard project={project} button={roadmap.button} />
+    ))}
+  </ul>
+  <div class="faq projects__more">
+    <Disclosure summary={roadmap.moreLabel}>
+      <ul class="projects__ideas" role="list">
+        {roadmap.more.map((idea) => (
+          <li class="copy">{idea}</li>
+        ))}
+      </ul>
+    </Disclosure>
+  </div>
+</section>
+
+<script>
+  import "@/scripts/counter";
+</script>

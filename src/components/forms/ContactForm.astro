@@ -1,0 +1,136 @@
+---
+/**
+ * The Request a call form (specs/006-site-restructure FR-CON-001…011), used
+ * on /contact and in the panel. Fields in FR-CON-001 order, one per row.
+ * The phone field shows only while Phone or WhatsApp is chosen: CSS `:has`
+ * does that even without JavaScript; the script also makes it required and
+ * leaves it out of the submission otherwise.
+ */
+import { useI18n } from "@/i18n";
+import { getContactPage } from "@/lib/contact/contact-repository";
+import { getForms, getFormGate } from "@/lib/forms/forms-repository";
+import { CHANNELS, DAYS, FIELDS, INTEREST_CODES, LIMITS, PARTS } from "@/lib/forms/rules";
+import FormShell from "./FormShell.astro";
+import Field from "./Field.astro";
+import ChoiceGroup from "./ChoiceGroup.astro";
+import TimeZone from "./TimeZone.astro";
+
+interface Props {
+  prefix: string;
+  labelledBy: string;
+  /** In the panel, Name takes focus when it opens (FR-CON-007). */
+  inPanel?: boolean;
+}
+
+const { prefix, labelledBy, inPanel = false } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const content = await getContactPage(locale);
+const forms = await getForms(locale);
+const gate = await getFormGate();
+const { form, errors } = content;
+const invalid = forms.messages.invalidChoice;
+const options = <K extends string>(codes: readonly K[], labels: Record<K, string>) =>
+  codes.map((value) => ({ value, label: labels[value] }));
+
+const remaining = form.notes.remaining.replace("{n}", String(LIMITS.notes.max));
+const messages = {
+  fields: FIELDS.contact,
+  remaining: form.notes.remaining,
+  errors: {
+    name: forms.errors.name,
+    email: forms.errors.email,
+    interest: { ...errors.interest, invalid },
+    bestDays: { ...errors.bestDays, invalid },
+    bestParts: { ...errors.bestParts, invalid },
+    timeZone: errors.timeZone,
+    channel: { ...errors.channel, invalid },
+    phone: errors.phone,
+    notes: errors.notes,
+  },
+};
+---
+
+<FormShell
+  type="contact"
+  prefix={prefix}
+  gate={gate}
+  forms={forms}
+  labelledBy={labelledBy}
+  sendLabel={form.button}
+  success={form.success}
+  messages={messages}
+  emailLead={content.emailLead}
+  page={inPanel ? undefined : "/contact"}
+>
+  <Field
+    prefix={prefix}
+    name="name"
+    label={forms.interest.fields.name}
+    required
+    maxlength={LIMITS.name.max}
+    autocomplete="name"
+    autofocus={inPanel}
+  />
+  <Field
+    prefix={prefix}
+    name="email"
+    type="email"
+    label={forms.interest.fields.email}
+    required
+    maxlength={LIMITS.email.max}
+    autocomplete="email"
+  />
+  <ChoiceGroup
+    prefix={prefix}
+    name="interest"
+    legend={form.interest.legend}
+    options={options(INTEREST_CODES, form.interest.options)}
+    required
+  />
+  <fieldset class="cform__field cform__times" aria-labelledby={`${prefix}-bestTimes-legend`}>
+    <legend class="caps" id={`${prefix}-bestTimes-legend`}>
+      {form.bestTimes.legend}
+    </legend>
+    <ChoiceGroup
+      prefix={prefix}
+      name="bestDays"
+      kind="checkbox"
+      legend={form.bestTimes.days.legend}
+      options={options(DAYS, form.bestTimes.days.options)}
+    />
+    <ChoiceGroup
+      prefix={prefix}
+      name="bestParts"
+      kind="checkbox"
+      legend={form.bestTimes.parts.legend}
+      options={options(PARTS, form.bestTimes.parts.options)}
+    />
+    <TimeZone prefix={prefix} line={form.bestTimes.zoneLine} label={form.bestTimes.zoneLabel} />
+  </fieldset>
+  <ChoiceGroup
+    prefix={prefix}
+    name="channel"
+    legend={form.channel.legend}
+    options={options(CHANNELS, form.channel.options)}
+    required
+  />
+  <div class="cform__phone" data-phone-block>
+    <Field
+      prefix={prefix}
+      name="phone"
+      type="tel"
+      label={form.phone.label}
+      hint={form.phone.hint}
+      maxlength={LIMITS.phone.max}
+      autocomplete="tel"
+    />
+  </div>
+  <Field
+    prefix={prefix}
+    name="notes"
+    type="textarea"
+    label={form.notes.label}
+    maxlength={LIMITS.notes.max}
+    remaining={remaining}
+  />
+</FormShell>

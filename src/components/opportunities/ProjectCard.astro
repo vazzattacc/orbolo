@@ -1,0 +1,55 @@
+---
+/**
+ * One project (FR-OPP-003/004/005): photo (once supplied), name, one line,
+ * the "I'm in" button with "No money, no commitment." and the counter line.
+ * The button opens the shared "I'm in" panel and exists only with
+ * JavaScript; without it the card holds the form itself (<noscript>,
+ * research R8). The card's id is the target of About's Education link.
+ */
+import Photo from "@/components/ui/Photo.astro";
+import InterestForm from "@/components/forms/InterestForm.astro";
+import type { Project } from "@/lib/projects/schema";
+import type { OpportunitiesPage } from "@/lib/opportunities/schema";
+
+interface Props {
+  project: Project;
+  button: OpportunitiesPage["roadmap"]["button"];
+}
+
+const { project, button } = Astro.props;
+const headingId = `project-${project.projectId}-name`;
+---
+
+<li class="project" id={`project-${project.projectId}`} data-project={project.projectId}>
+  {project.photo && <Photo photo={project.photo} kind="card" class="project__photo" />}
+  <h3 class="project__name" id={headingId}>
+    {project.name}
+  </h3>
+  <p class="copy project__line">{project.line}</p>
+  <div class="project__act">
+    <button
+      type="button"
+      class="btn btn--light"
+      data-panel-open="interest"
+      data-project-id={project.projectId}
+      data-project-name={project.name}
+      aria-label={button.name.replace("{project}", project.name)}
+      data-js-only
+    >
+      <span class="btn__dot" aria-hidden="true"></span>
+      <span class="btn__label">{button.label}</span>
+      <span class="btn__dot" aria-hidden="true"></span>
+    </button>
+    <p class="caps caps--sm project__note">{button.note}</p>
+    <p class="project__count" data-counter>
+      {button.first}
+    </p>
+  </div>
+  <noscript>
+    <InterestForm
+      prefix={`interest-${project.projectId}`}
+      projectId={project.projectId}
+      labelledBy={headingId}
+    />
+  </noscript>
+</li>

@@ -1,0 +1,35 @@
+---
+/**
+ * An `Action` as an inline text link (the Media kit's "contact form"); the
+ * same targets as ActionBtn: a call link opens the Request a call panel
+ * (src/scripts/panels.ts), with its interest preselected.
+ */
+import { useI18n } from "@/i18n";
+import type { Action } from "@/lib/shared/schemas";
+import { isOrderPublished } from "@/lib/site/order";
+
+interface Props {
+  action: Action;
+}
+
+const { action } = Astro.props;
+const { path } = useI18n(Astro.url);
+let href: string | undefined;
+let panel: { "data-panel-open": "call"; "data-interest"?: string } | undefined;
+if (action.kind === "link") href = path(action.href);
+else if (action.kind === "call") {
+  href = path(action.interest ? `/contact?interest=${action.interest}` : "/contact");
+  panel = {
+    "data-panel-open": "call",
+    ...(action.interest ? { "data-interest": action.interest } : {}),
+  };
+} else if (isOrderPublished()) href = path("/markets/order");
+---
+
+{href ? (
+  <a href={href} class="text-link" {...panel}>
+    {action.label}
+  </a>
+) : (
+  action.label
+)}

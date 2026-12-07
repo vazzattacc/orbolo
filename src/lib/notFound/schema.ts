@@ -1,14 +1,13 @@
 import { z } from "astro/zod";
+import { photoRef, text } from "@/lib/shared/schemas";
 
-/**
- * Validation rules per specs/003-site-launch-essentials/README.md
- * (NotFoundContent entity). Single-entry collection.
- */
+/** The 404 page (deck §6, FR-404-6-001). English only, single entry. */
 export const notFoundContentSchema = z.object({
   id: z.literal("notFound"),
-  heading: z.string().min(1),
-  body: z.string().min(1),
-  homeLinkLabel: z.string().min(1),
+  headline: text,
+  body: text,
+  cta: z.object({ label: text }),
+  photo: photoRef,
 });
 
 export type NotFoundContent = z.infer<typeof notFoundContentSchema>;

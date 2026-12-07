@@ -1,66 +1,54 @@
 import { z } from "astro/zod";
+import { localizedIds, photoRef, text } from "@/lib/shared/schemas";
+import { CHANNELS, DAYS, INTEREST_CODES, PARTS } from "@/lib/forms/rules";
+
+const optionsOf = <K extends string>(codes: readonly K[]) =>
+  z.object(Object.fromEntries(codes.map((code) => [code, text])) as Record<K, typeof text>);
+const errorsOf = <K extends string>(codes: readonly K[]) => optionsOf(codes);
 
 /**
- * Validation rules per specs/005-contact-form/data-model.md §2
- * (ContactPageContent): every visitor-facing string of the Contact page,
- * its form and its thanks/failure pages (FR-GEN5-002). One entry per locale.
- *
- * Each `errors.<field>` object lists exactly the codes that field can carry
- * (src/lib/contact/validation.ts → ERROR_CODES), so a missing translation
- * fails the build rather than showing an empty message.
+ * The Request a call form and page (specs/006-site-restructure FR-CON-001…011).
+ * Deck copy (`contact.*`) plus the labels and messages approved in
+ * contracts/candidate-copy.md on 2026-11-25. Name and email labels and
+ * messages, the consent line and the generic error are shared (`forms`).
+ * Option keys are the stored codes, so a missing label fails the build.
  */
-const text = z.string().min(1);
-const fieldCopy = z.object({ label: text, hint: text.optional() });
-
 export const contactPageSchema = z.object({
-  id: z.enum(["contact", "contact-es"]),
-  title: text,
-  h1: text,
-  // shown while the publishing gate is closed (FR-GATE-001)
-  stubBody: text,
-  // shown once the form is live (FR-GEN5-004)
-  intro: text,
-  // shown only in `astro dev` preview (research.md §3)
-  previewNote: text,
+  id: localizedIds("contact"),
+  headline: text,
+  subline: text,
+  photo: photoRef,
   form: z.object({
-    heading: text,
-    optionalMarker: text,
-    fields: z.object({
-      name: fieldCopy,
-      email: fieldCopy,
-      phone: fieldCopy,
-      organisation: fieldCopy,
-      // `remaining` contains {n}
-      message: fieldCopy.extend({ remaining: text }),
-      callMe: z.object({ label: text }),
-    }),
-    topic: z.object({
+    interest: z.object({ legend: text, options: optionsOf(INTEREST_CODES) }),
+    bestTimes: z.object({
       legend: text,
-      // keys are the contract codes (contracts/contact-endpoint.md)
-      options: z.object({ "remote-rancher": text, beef: text, land: text, other: text }),
+      days: z.object({ legend: text, options: optionsOf(DAYS) }),
+      parts: z.object({ legend: text, options: optionsOf(PARTS) }),
+      /** Contains {zone}. */
+      zoneLine: text.includes("{zone}"),
+      zoneLabel: text,
     }),
-    send: z.object({ label: text, sending: text }),
-    privacyLine: z.object({ text, linkLabel: text }),
+    /** Vaz's choice for field 5's legend (FR-CON-002); not the deck's field text. */
+    channel: z.object({ legend: text, options: optionsOf(CHANNELS) }),
+    phone: z.object({ label: text, hint: text }),
+    /** `remaining` contains {n}. */
+    notes: z.object({ label: text, remaining: text.includes("{n}") }),
+    button: text,
+    success: text,
   }),
   errors: z.object({
-    summaryHeading: text,
-    titlePrefix: text,
-    inlinePrefix: text,
-    name: z.object({ required: text, too_long: text }),
-    email: z.object({ required: text, invalid: text, too_long: text }),
-    phone: z.object({ required_for_call: text, too_long: text }),
-    organisation: z.object({ too_long: text }),
-    topic: z.object({ required: text, invalid: text }),
-    message: z.object({ required: text, too_short: text, too_long: text }),
+    interest: errorsOf(["required"]),
+    bestDays: errorsOf(["required"]),
+    bestParts: errorsOf(["required"]),
+    timeZone: errorsOf(["required", "invalid"]),
+    channel: errorsOf(["required"]),
+    phone: errorsOf(["required", "too_short", "too_long"]),
+    notes: errorsOf(["too_long"]),
   }),
-  failure: z.object({
-    generic: text,
-    rateLimited: text,
-    // contains {email}
-    emailLead: text,
-  }),
-  thanks: z.object({ title: text, h1: text, body: text, homeLabel: text }),
-  errorPage: z.object({ title: text, h1: text, body: text, backLabel: text }),
+  /** Contains {email}; shown after a failure once a team address is set. */
+  emailLead: text.includes("{email}"),
+  thanks: z.object({ h1: text, homeLabel: text }),
+  errorPage: z.object({ h1: text, backLabel: text }),
 });
 
 export type ContactPage = z.infer<typeof contactPageSchema>;

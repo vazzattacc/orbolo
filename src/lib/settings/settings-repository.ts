@@ -1,16 +1,16 @@
 import { getEntry } from "astro:content";
+import type { Settings } from "./schema";
 
 /**
  * Sole consumer of the `settings` content collection. Throws if the single
- * entry is missing — FR-INV-012's contracting-entity footer line is not
- * optional content, per specs/002-page-content-specification/README.md.
+ * entry is missing: every page needs it.
  */
-export async function getContractingEntityName(): Promise<string> {
+async function getSettings(): Promise<Settings> {
   const entry = await getEntry("settings", "settings");
   if (!entry) {
-    throw new Error("getContractingEntityName: the 'settings' content collection has no 'settings' entry");
+    throw new Error("getSettings: the 'settings' content collection has no 'settings' entry");
   }
-  return entry.data.contractingEntityName;
+  return entry.data;
 }
 
 export interface SocialPreviewDefaults {
@@ -19,21 +19,10 @@ export interface SocialPreviewDefaults {
   socialImageAlt: string;
 }
 
-/**
- * Added 2026-10-01 (specs/003-site-launch-essentials) alongside
- * getContractingEntityName() above, which is untouched — reads the same
- * `settings` entry, same "always expected to exist" contract.
- */
+/** The shared social-preview defaults (spec 003). */
 export async function getSocialPreviewDefaults(): Promise<SocialPreviewDefaults> {
-  const entry = await getEntry("settings", "settings");
-  if (!entry) {
-    throw new Error("getSocialPreviewDefaults: the 'settings' content collection has no 'settings' entry");
-  }
-  return {
-    siteName: entry.data.siteName,
-    socialImagePath: entry.data.socialImagePath,
-    socialImageAlt: entry.data.socialImageAlt,
-  };
+  const { siteName, socialImagePath, socialImageAlt } = await getSettings();
+  return { siteName, socialImagePath, socialImageAlt };
 }
 
 export interface ContactSettings {
@@ -42,17 +31,15 @@ export interface ContactSettings {
 }
 
 /**
- * Added 2026-11-14 (specs/005-contact-form): the team inbox shown as the
- * mailto fallback, and the privacy-approval flag read by the publishing
- * gate. Same `settings` entry, same "always expected to exist" contract.
+ * The team inbox shown as the mailto fallback, and the privacy-approval flag
+ * read by the form gate (spec 005; spec 006 FR-GATE6-001).
  */
 export async function getContactSettings(): Promise<ContactSettings> {
-  const entry = await getEntry("settings", "settings");
-  if (!entry) {
-    throw new Error("getContactSettings: the 'settings' content collection has no 'settings' entry");
-  }
-  return {
-    contactEmail: entry.data.contactEmail,
-    contactFormPrivacyApproved: entry.data.contactFormPrivacyApproved,
-  };
+  const { contactEmail, contactFormPrivacyApproved } = await getSettings();
+  return { contactEmail, contactFormPrivacyApproved };
+}
+
+/** From this many registrations up, a project card shows its count (FR-OPP-004). */
+export async function getInterestThreshold(): Promise<number> {
+  return (await getSettings()).interestThreshold;
 }

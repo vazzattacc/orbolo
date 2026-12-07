@@ -1,0 +1,81 @@
+[
+  {
+    "id": "forms",
+    "consent": {
+      "text": "We use your details only to reply to you.",
+      "linkLabel": "Privacy policy"
+    },
+    "error": "Something went wrong. Please try again in a moment.",
+    "messages": {
+      "summaryHeading": "There is a problem",
+      "titlePrefix": "Error: ",
+      "inlinePrefix": "Error:",
+      "sending": "Sending…",
+      "invalidChoice": "Choose one of the listed options"
+    },
+    "errors": {
+      "name": {
+        "required": "Enter your name",
+        "too_long": "Name must be 120 characters or fewer"
+      },
+      "email": {
+        "required": "Enter your email address",
+        "invalid": "Enter an email address like name@example.com",
+        "too_long": "Email address must be 254 characters or fewer"
+      },
+      "gathering": {
+        "required": "Choose a gathering"
+      },
+      "bring": {
+        "required": "Tell us what you would bring",
+        "too_long": "This must be 300 characters or fewer"
+      },
+      "idea": {
+        "required": "Write your idea",
+        "too_long": "Your idea must be 280 characters or fewer"
+      }
+    },
+    "interest": {
+      "fields": {
+        "name": "Name",
+        "email": "Email"
+      },
+      "button": "I’m in",
+      "success": "You’re in. We’ll write the moment this project opens."
+    },
+    "gathering": {
+      "title": "Apply for a seat",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "gathering": "Which gathering",
+        "bring": "What would you bring to the table? (one or two lines)"
+      },
+      "options": [
+        {
+          "id": "villa-weiss-2027-04",
+          "label": "Villa Weiss, April 2027"
+        },
+        {
+          "id": "paraguay-2027-10",
+          "label": "Paraguay, October 2027"
+        }
+      ],
+      "button": "Apply",
+      "success": "Thank you. Seats are few, so we read every application ourselves. We’ll be in touch."
+    },
+    "idea": {
+      "name": "Got an idea?",
+      "label": "Your idea",
+      "placeholder": "Your idea, in one line",
+      "button": "Send",
+      "success": "Thanks! Every idea gets read."
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "label": "Email",
+      "button": "Subscribe",
+      "success": "Thanks. The next news from the ranch is on its way."
+    }
+  }
+]

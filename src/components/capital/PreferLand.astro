@@ -1,0 +1,26 @@
+---
+/**
+ * "Prefer land?" (FR-CAP-001): a small block. Its id is the target of About's
+ * Production link (FR-ABOUT-002), so it lands below the fixed menu.
+ */
+import type { CapitalPage } from "@/lib/capital/schema";
+
+interface Props {
+  land: CapitalPage["land"];
+}
+const { land } = Astro.props;
+---
+
+<section
+  id="prefer-land"
+  class="sec prefer-land"
+  aria-labelledby="prefer-land-heading"
+  data-section="prefer-land"
+>
+  <div class="prefer-land__box" data-reveal>
+    <h2 id="prefer-land-heading" class="h2 h2--sm t-lime">
+      {land.heading}
+    </h2>
+    <p class="copy">{land.body}</p>
+  </div>
+</section>

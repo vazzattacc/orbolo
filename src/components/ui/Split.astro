@@ -5,37 +5,33 @@
  * slot for a heading laid over the photo.
  */
 import type { HTMLAttributes } from "astro/types";
-import type { Photo as PhotoSource } from "@/assets/photos";
+import type { PhotoRef } from "@/lib/shared/schemas";
 import Photo from "./Photo.astro";
 
 interface Props extends HTMLAttributes<"section"> {
-  /** A path into public/ (kept photo) or a replacement from src/assets/photos. */
-  image: string | PhotoSource;
-  alt: string;
-  /** CSS object-position for the photo's subject; `focusNarrow` applies at ≤ 991px. */
-  focus?: string;
-  focusNarrow?: string;
+  /** Informative: its `alt` describes the photo. */
+  photo: PhotoRef;
   reverse?: boolean;
-  sketch?: boolean;
 }
 
-const { image, alt, focus, focusNarrow, reverse = false, sketch = false, class: className, ...rest } = Astro.props;
+const { photo, reverse = false, class: className, ...rest } = Astro.props;
 ---
 
 <section class:list={["split", { "split--reverse": reverse }, className]} {...rest}>
   <div class="split__media">
-    <Photo image={image} alt={alt} kind="split" focus={focus} focusNarrow={focusNarrow} />
-    {Astro.slots.has("over") && <div class="split__over"><slot name="over" /></div>}
+    <Photo photo={photo} kind="split" />
+    {Astro.slots.has("over") && (
+      <div class="split__over">
+        <slot name="over" />
+      </div>
+    )}
   </div>
   <div class="split__text">
     <slot />
-    {
-      (Astro.slots.has("foot") || sketch) && (
-        <div class="split__foot">
-          <slot name="foot" />
-          {sketch && <img class="split__sketch" src="/images/site/cow-lines-lime.png" alt="" loading="lazy" />}
-        </div>
-      )
-    }
+    {Astro.slots.has("foot") && (
+      <div class="split__foot">
+        <slot name="foot" />
+      </div>
+    )}
   </div>
 </section>

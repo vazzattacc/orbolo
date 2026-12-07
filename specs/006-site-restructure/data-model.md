@@ -18,7 +18,7 @@ Conventions: every entry has `id` = `<name>` (English) or `<name>-es`. `text` = 
 | `home` | `hero{headline, subline, ctas[2] Action, photo}` · `story{heading, paragraphs[4], photos[3]?}` · `capitalNature{heading, body, icons[7]{label, icon?}}` · `choose{heading}` (hidden, "Your part in it") · `visit{heading, body, photos?, logo?, map?}` · `closing` · `faq{heading}` *(H)* |
 | `capital` | `hero{headline, subline, cta, photo}` · `problem{body}` · `offer{heading, stack[7], effort}` · `proof{heading (H), body, photos?}` · `promise{heading (H), body}` · `land{heading (H), body}` id `prefer-land` · `risks{heading (H), cards[3] Labelled}` · `urgency{heading (H), body}` · `closing` |
 | `markets` | `hero` · `products{heading (H), tiles[5]{text, photo?}}` · `possible{heading (H), body}` · `why{heading (H), body, photo?}` · `order{heading (H), steps[4]}` · `closing{line, cta, next{text, label, href}}` |
-| `opportunities` | `hero` · `stepsHeading` *(H)*, `steps[3]` · `roadmap{heading (H), button{label, note, first, count}, moreLabel, more[4]}` id `projects` · `early{heading (H), stack[4], price}` · `proof{heading (H), body, photo?}` · `gatherings{heading (H), body, photo?, cta{label}}` · `join{heading (H), partner, skills, idea, introduce}` each `{text, label}` (+ Action) · `closing` |
+| `opportunities` | `hero` · `steps{heading (H), items[3]}` · `roadmap{heading (H), button{label, note, first, count}, moreLabel, more[4]}` id `projects` · `early{heading (H), stack[4], price}` · `proof{heading (H), body, photo?}` · `gatherings{heading (H), body, photo?, cta{label}}` · `join{heading (H), partner, skills, idea, introduce}` each `{text, label}` (+ Action) · `closing` |
 | `about` | `hero` · `ch1…ch4{heading (H), body, photo?}`, `ch2.quote{text, attribution}`, `ch3.amazon` · `pillars{heading (H), intro, parts[4]{label, href}}` · `principles{heading (H), body}` · `team{heading (H), intro}` · `partners{heading (H), body}` · `glossary{heading (H), items[6]{term, definition}}` · `closing` |
 | `contact` | `headline, subline, fields, button, success` + form strings *(C)* + `thanks`, `errorPage` *(C)* · `photo` |
 | `media` | `headline, body{before, link, after}, introLabel (C), intro, downloads[]{id, label, href}` (empty now) · `photo` |
@@ -32,8 +32,8 @@ Conventions: every entry has `id` = `<name>` (English) or `<name>-es`. `text` = 
 |---|---|---|
 | `site` | `nav[]`, `callButton`, `footer{line, company, links[], newsletter}`, interface labels *(C)* | `nav` order fixed by code list, labels by content |
 | `forms` | `consent{text, linkLabel}`, `error`, shared messages *(C)*, `interest{fields, button, success}`, `gathering{…, options[2]{id, label}}`, `idea{label (C), placeholder, send, success}`, `newsletter{emailLabel, button, success}` | |
-| `choices` | `id, title, body, linkLabel, destination, image{src, alt}, order, locale` | replaces `paths`; exactly 3 per locale on Home |
-| `faq` | `id, group (about\|invest\|buy\|visit), groupLabel via site order, order, question, answer, locale` | counts 4 / 7 / 3 / 1 = 15 |
+| `choices` | `id, title, body, linkLabel, destination, photo (Photo, alt required), order, locale` | replaces `paths`; exactly 3 per locale on Home. The card photos are the library copies of `investors`/`buyers`/`landowners` (`orbolo-gauchos`, `orbolo-herd`, `orbolo-palms`, the same files), so they get modern formats too (FR-IMG6-002) |
+| `faq` | `id, group (about\|invest\|buy\|visit), order, question, answer, locale` | counts 4 / 7 / 3 / 1 = 15; group names in `home.faq.groups` |
 | `partners` | `id, name, qualifier?, logo?, order, locale` | 4 |
 | `team` | `id, name, role?, photo?, order, locale` | 5 names |
 | `projects` | `projectId, name, line, photo?, order, locale` | 5; `projectId` one of `remote-beekeeper`, `buffalo`, `native-forest`, `education`, `amazon-to-chaco`; card element id `project-<projectId>` |

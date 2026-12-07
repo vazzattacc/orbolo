@@ -1,14 +1,12 @@
 import { z } from "astro/zod";
 
 /**
- * Validation rules per specs/002-page-content-specification/README.md
- * (Settings / ContractingEntity entity) and
- * specs/003-site-launch-essentials/README.md (3 fields added 2026-10-01
- * for the shared social-preview default). Single-entry collection.
+ * Site-wide settings, single entry. Social-preview defaults from spec 003;
+ * contact fields from spec 005; the "I'm in" threshold from spec 006
+ * (FR-OPP-004). The contracting-entity line was retired by spec 006.
  */
 export const settingsSchema = z.object({
   id: z.literal("settings"),
-  contractingEntityName: z.string().min(1),
   siteName: z.string().min(1),
   socialImagePath: z.string().startsWith("/", "socialImagePath must be a root-relative path"),
   socialImageAlt: z.string().min(1),
@@ -19,6 +17,8 @@ export const settingsSchema = z.object({
   // the publishing gate (FR-GATE-001). Never set it to true without that approval.
   contactEmail: z.email().optional(),
   contactFormPrivacyApproved: z.boolean(),
+  // specs/006-site-restructure FR-OPP-004: a project card shows its count from here up.
+  interestThreshold: z.number().int().min(1),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;

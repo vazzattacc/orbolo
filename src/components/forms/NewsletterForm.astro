@@ -1,0 +1,39 @@
+---
+/**
+ * The footer newsletter (FR-NEWS-001…003): one email field with a visible
+ * label, "Subscribe", and the deck's thanks. Once per page. The endpoint
+ * sends a confirmation first (double opt-in); that is the server's part.
+ */
+import { useI18n } from "@/i18n";
+import { getForms, getFormGate } from "@/lib/forms/forms-repository";
+import { FIELDS, LIMITS } from "@/lib/forms/rules";
+import FormShell from "./FormShell.astro";
+import Field from "./Field.astro";
+
+const { locale } = useI18n(Astro.url);
+const forms = await getForms(locale);
+const gate = await getFormGate();
+const messages = { fields: FIELDS.newsletter, errors: { email: forms.errors.email } };
+---
+
+<FormShell
+  type="newsletter"
+  prefix="newsletter"
+  gate={gate}
+  forms={forms}
+  label={forms.newsletter.name}
+  sendLabel={forms.newsletter.button}
+  success={forms.newsletter.success}
+  messages={messages}
+  class="newsletter"
+>
+  <Field
+    prefix="newsletter"
+    name="email"
+    type="email"
+    label={forms.newsletter.label}
+    required
+    maxlength={LIMITS.email.max}
+    autocomplete="email"
+  />
+</FormShell>

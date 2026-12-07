@@ -1,0 +1,13 @@
+---
+/**
+ * The "I'm in" panel (FR-OPP-005), once per Opportunities page. Its heading is
+ * the project's name, set by src/scripts/panels.ts from the card's button.
+ */
+import Panel from "./Panel.astro";
+import InterestForm from "./InterestForm.astro";
+---
+
+<Panel id="panel-interest" titleId="panel-interest-title">
+  <h2 id="panel-interest-title" class="h2 t-lime" data-panel-title></h2>
+  <InterestForm prefix="interest" projectId="" labelledBy="panel-interest-title" inPanel />
+</Panel>

@@ -10,6 +10,8 @@ describe("getLegalDocument", () => {
     const terms = await getLegalDocument("terms");
     expect(privacy).toBeUndefined();
     expect(terms).toBeUndefined();
+    // no imprint entry exists yet: its text comes from Vaz/counsel
+    expect(await getLegalDocument("imprint")).toBeUndefined();
   });
 });
 
@@ -27,8 +29,9 @@ describe("legalDocumentSchema", () => {
     expect(legalDocumentSchema.safeParse(validEntry).success).toBe(true);
   });
 
-  it("rejects an id outside the privacy/terms enum", () => {
-    expect(legalDocumentSchema.safeParse({ ...validEntry, id: "imprint" }).success).toBe(false);
+  it("accepts imprint (specs/006-site-restructure FR-LEG6-001) and rejects other ids", () => {
+    expect(legalDocumentSchema.safeParse({ ...validEntry, id: "imprint" }).success).toBe(true);
+    expect(legalDocumentSchema.safeParse({ ...validEntry, id: "cookies" }).success).toBe(false);
   });
 
   it("rejects an entry with an empty body array", () => {

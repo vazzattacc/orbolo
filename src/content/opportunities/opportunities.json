@@ -1,0 +1,112 @@
+[
+  {
+    "id": "opportunities",
+    "hero": {
+      "headline": "Get in before it opens.",
+      "subline": "These are the projects we’re building next. Raise your hand today, and you hear first, choose first, and help decide what we build first. It costs nothing.",
+      "cta": {
+        "kind": "link",
+        "label": "See the projects",
+        "href": "#projects",
+        "arrow": "↓"
+      },
+      "photo": {
+        "name": "orbolo-palms",
+        "alt": "",
+        "focus": "50% 55%"
+      }
+    },
+    "steps": {
+      "heading": "How it works",
+      "items": [
+        "Pick a project you like.",
+        "Click “I’m in”. Name and email, nothing more.",
+        "When it opens, you’re the first to know, and the first to choose."
+      ]
+    },
+    "roadmap": {
+      "heading": "The projects",
+      "button": {
+        "label": "I’m in",
+        "name": "I’m in – {project}",
+        "note": "No money, no commitment.",
+        "first": "Be one of the first.",
+        "count": "{n} people are in."
+      },
+      "moreLabel": "More ideas",
+      "more": [
+        "Certified producers",
+        "New supply chains",
+        "Projects with non-profits, such as veterinary students neutering dogs and cats on the estancias (donations welcome)",
+        "Blended finance for bigger projects"
+      ]
+    },
+    "early": {
+      "heading": "What early supporters get",
+      "stack": [
+        "First news the moment a project opens",
+        "First pick of the herds, hives or plots",
+        "A say in how it’s built: we ask you before we decide",
+        "First invitation to our gatherings"
+      ],
+      "price": "All of it for one click. No money, no commitment, unsubscribe any time."
+    },
+    "proof": {
+      "heading": "Why it’s more than an idea",
+      "body": "Remote Rancher started as an idea too. Today its first round has completed a full cycle, and round two is open. Every new project takes the same path: tested on our own ground first, opened to you second.",
+      "photo": {
+        "name": "orbolo-cattle-shade",
+        "alt": "A herd of cattle under a wide tree."
+      }
+    },
+    "gatherings": {
+      "heading": "Gatherings",
+      "body": "Two gatherings in 2027: Villa Weiss, Austria, in April, and Paraguay in October. Each one is small on purpose: around a dozen people, one long table, a few days of real exchange where everyone gets heard. Every day has its theme, from financing to life on the ground. Most of what the tickets raise goes into a project: education, a non-profit, or the next idea.",
+      "cta": {
+        "label": "Apply for a seat"
+      }
+    },
+    "join": {
+      "heading": "Bring something",
+      "partner": {
+        "text": "Non-profit, university or company? Partner with us.",
+        "action": {
+          "kind": "call",
+          "label": "Let’s talk",
+          "interest": "partnering"
+        },
+        "name": "Let’s talk – Partnering"
+      },
+      "skills": {
+        "text": "Vet, forester, student or specialist? Work with us, on the ground or remotely.",
+        "action": {
+          "kind": "call",
+          "label": "Offer your skills",
+          "interest": "other"
+        }
+      },
+      "idea": {
+        "text": "Got an idea? One line is enough.",
+        "label": "Send"
+      },
+      "introduce": {
+        "text": "Know someone who should know us? Traders and introducers are welcome, and good introductions are rewarded fairly.",
+        "action": {
+          "kind": "call",
+          "label": "Let’s talk",
+          "interest": "introducing"
+        },
+        "name": "Let’s talk – Introducing someone"
+      }
+    },
+    "closing": {
+      "line": "Pick one. Click once. We’ll keep you posted.",
+      "cta": {
+        "kind": "link",
+        "label": "See the projects",
+        "href": "#projects",
+        "arrow": "↑"
+      }
+    }
+  }
+]

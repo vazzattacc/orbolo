@@ -1,0 +1,42 @@
+---
+/**
+ * "Come and see it" (FR-HOME-001): text beside a photo, a second photo below
+ * the text. The El Tapir logo and the Chaco map have slots but no files yet
+ * (OQ-006-H3), so nothing of them renders.
+ */
+import Split from "@/components/ui/Split.astro";
+import Figure from "@/components/ui/Figure.astro";
+import type { HomePage } from "@/lib/home/schema";
+
+interface Props {
+  visit: HomePage["visit"];
+}
+
+const { visit } = Astro.props;
+const [main, second] = visit.photos;
+---
+
+{main ? (
+  <Split photo={main} reverse aria-labelledby="visit-heading" data-section="visit">
+    <h2 id="visit-heading" class="h2 t-lime" data-split>
+      {visit.heading}
+    </h2>
+    <p class="lede">{visit.body}</p>
+    <Fragment slot="foot">
+      {second && <Figure photo={second} class="visit__second" />}
+      {visit.logo && (
+        <img class="visit__logo" src={visit.logo.src} alt={visit.logo.alt} loading="lazy" />
+      )}
+      {visit.map && (
+        <img class="visit__map" src={visit.map.src} alt={visit.map.alt} loading="lazy" />
+      )}
+    </Fragment>
+  </Split>
+) : (
+  <section class="sec sec--rule" aria-labelledby="visit-heading" data-section="visit">
+    <h2 id="visit-heading" class="h2 t-lime" data-split>
+      {visit.heading}
+    </h2>
+    <p class="lede">{visit.body}</p>
+  </section>
+)}

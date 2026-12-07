@@ -1,0 +1,18 @@
+---
+/** The offer (FR-CAP-001/003): heading, the seven items in one stacked box, and the effort line beneath. */
+import Edit from "@/components/ui/Edit.astro";
+import StackBox from "@/components/ui/StackBox.astro";
+import type { CapitalPage } from "@/lib/capital/schema";
+
+interface Props {
+  offer: CapitalPage["offer"];
+}
+const { offer } = Astro.props;
+---
+
+<Edit aria-labelledby="offer-heading" data-section="offer" rule={false}>
+  <h2 slot="head" id="offer-heading" class="h2 t-lime" data-split>
+    {offer.heading}
+  </h2>
+  <StackBox items={offer.stack} closing={offer.effort} />
+</Edit>

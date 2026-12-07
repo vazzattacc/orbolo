@@ -1,0 +1,49 @@
+---
+/**
+ * The moving partner band (FR-HOME-009, FR-A11Y6-004). Every partner is in
+ * one list, announced once; a second, aria-hidden copy only makes the loop
+ * seamless. It moves only when the visitor allows motion and the script has
+ * run (motion.ts adds the Pause/Play button); it stops while hovered or
+ * focused. Without JavaScript or with reduced motion it stands still. Each
+ * partner shows its logo once supplied, otherwise its name.
+ */
+import { getPartners } from "@/lib/partners/partners-repository";
+import { getSite } from "@/lib/site/site-repository";
+import { useI18n } from "@/i18n";
+
+const { locale } = useI18n(Astro.url);
+const partners = await getPartners(locale);
+const { partnerBand } = await getSite(locale);
+const label = (p: (typeof partners)[number]) => (p.qualifier ? `${p.name} ${p.qualifier}` : p.name);
+---
+
+<section class="partners" aria-label={partnerBand.label} data-section="partners" data-partner-band>
+  <div class="partners__viewport">
+    <div class="partners__track">
+      <ul class="partners__list" role="list">
+        {partners.map((p) => (
+          <li class="partners__item">
+            {p.logo ? <img src={p.logo.src} alt={label(p)} class="partners__logo" /> : label(p)}
+          </li>
+        ))}
+      </ul>
+      <ul class="partners__list partners__list--copy" role="list" aria-hidden="true">
+        {partners.map((p) => (
+          <li class="partners__item">
+            {p.logo ? <img src={p.logo.src} alt="" class="partners__logo" /> : label(p)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <button
+    type="button"
+    class="partners__toggle caps caps--sm"
+    data-band-toggle
+    data-pause={partnerBand.pause}
+    data-play={partnerBand.play}
+    hidden
+  >
+    {partnerBand.pause}
+  </button>
+</section>

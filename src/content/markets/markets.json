@@ -1,0 +1,81 @@
+[
+  {
+    "id": "markets",
+    "hero": {
+      "headline": "Your direct line to Paraguay’s food and fibre.",
+      "subline": "You tell us what you need. We find it among Paraguayan producers who meet our standards, and deliver it to your specification. Our strongest ties are in cattle: beef, tallow and leather.",
+      "cta": {
+        "kind": "order",
+        "label": "Request a quote"
+      },
+      "photo": {
+        "name": "cow-grazing",
+        "alt": "",
+        "focus": "50% 50%"
+      }
+    },
+    "products": {
+      "heading": "What we supply",
+      "tiles": [
+        {
+          "text": "Beef"
+        },
+        {
+          "text": "Tallow, in high demand right now"
+        },
+        {
+          "text": "Leather and hides"
+        },
+        {
+          "text": "Horn, bone and meat meal"
+        },
+        {
+          "text": "Something else from Paraguay? Ask us."
+        }
+      ]
+    },
+    "possible": {
+      "heading": "Already possible",
+      "body": "Grass-fed and grass-finished. Halal or kosher, through certified plants. Chilled or frozen, cut to your specification and SKU, with your fat trim, your packaging and your labels. Mixed containers, extra testing and traceability documents on request, quoted FOB, CFR or CIF. If you can specify it, we can usually source it."
+    },
+    "why": {
+      "heading": "Why buy through us",
+      "body": "Every producer we work with meets our standards, and our own herds set the reference. One team handles everything, from the first quote to the last container, in your language. And with every lot, you get what we can trace and document."
+    },
+    "order": {
+      "heading": "How ordering works",
+      "steps": [
+        "Fill in the order form. It takes about ten minutes.",
+        "We reply with a quote and what we can trace for each product.",
+        "Want to check first? We send a sample.",
+        "Contract, then your first container."
+      ]
+    },
+    "closing": {
+      "line": "Send us your specification. We’ll take it from there.",
+      "cta": {
+        "kind": "order",
+        "label": "Request a quote"
+      },
+      "photos": [
+        {
+          "name": "orbolo-herd",
+          "alt": ""
+        },
+        {
+          "name": "grazing-bright",
+          "alt": ""
+        },
+        {
+          "name": "shade-tree",
+          "alt": ""
+        }
+      ],
+      "next": {
+        "text": "Want to own the herd behind the beef?",
+        "label": "Capital",
+        "href": "/capital"
+      }
+    }
+  }
+]

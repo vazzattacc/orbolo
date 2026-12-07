@@ -1,0 +1,88 @@
+---
+/**
+ * One text field with its visible label above it (005 FR-UX-001) and an
+ * optional hint between label and control, so keyboards and autofill don't
+ * cover it (MWG forms guide). Email fields turn off autocorrection and
+ * autocapitalisation (FR-FORM-007).
+ */
+interface Props {
+  prefix: string;
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel" | "textarea";
+  hint?: string;
+  /** Visible counter below a textarea, e.g. "2000 characters left". */
+  remaining?: string;
+  required?: boolean;
+  maxlength?: number;
+  autocomplete?: "name" | "email" | "tel" | "off";
+  placeholder?: string;
+  rows?: number;
+  autofocus?: boolean;
+}
+
+const {
+  prefix,
+  name,
+  label,
+  type = "text",
+  hint,
+  remaining,
+  required = false,
+  maxlength,
+  autocomplete,
+  placeholder,
+  rows = 5,
+  autofocus = false,
+} = Astro.props;
+const id = `${prefix}-${name}`;
+const describedBy =
+  [hint && `${id}-hint`, remaining && `${id}-remaining`].filter(Boolean).join(" ") || undefined;
+const emailHints =
+  type === "email"
+    ? ({ autocapitalize: "none", autocorrect: "off", spellcheck: false } as const)
+    : {};
+---
+
+<div class="cform__field" data-field={name}>
+  <label class="caps" for={id}>
+    {label}
+  </label>
+  {hint && (
+    <p class="cform__hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {type === "textarea" ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      required={required}
+      maxlength={maxlength}
+      aria-describedby={describedBy}
+      placeholder={placeholder}
+    ></textarea>
+  ) : (
+    <input
+      id={id}
+      name={name}
+      type={type}
+      required={required}
+      maxlength={maxlength}
+      autocomplete={autocomplete}
+      aria-describedby={describedBy}
+      placeholder={placeholder}
+      data-panel-autofocus={autofocus ? "" : undefined}
+      {...emailHints}
+    />
+  )}
+  {remaining && (
+    <>
+      <p class="cform__hint" id={`${id}-remaining`} data-form-remaining>
+        {remaining}
+      </p>
+      <p class="sr-only" aria-live="polite" data-form-remaining-live />
+    </>
+  )}
+</div>

@@ -16,8 +16,7 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       testIgnore: [
         /reduced-motion\.spec\.ts/,
-        /path-card-config-driven\.spec\.ts/,
-        /hidden-sections-config-driven\.spec\.ts/,
+        /choice-card-config-driven\.spec\.ts/,
         /-production\.spec\.ts$/,
       ],
     },
@@ -26,8 +25,7 @@ export default defineConfig({
       use: { ...devices["Pixel 7"] },
       testIgnore: [
         /reduced-motion\.spec\.ts/,
-        /path-card-config-driven\.spec\.ts/,
-        /hidden-sections-config-driven\.spec\.ts/,
+        /choice-card-config-driven\.spec\.ts/,
         /-production\.spec\.ts$/,
       ],
     },
@@ -46,22 +44,14 @@ export default defineConfig({
       testMatch: /-production\.spec\.ts$/,
     },
     {
-      // Mutates the shared src/content/paths/paths.json fixture, whose
+      // Mutates the shared src/content/choices/choices.json fixture, whose
       // changes trigger Astro dev's content-watcher to hot-reload any
       // client currently on "/" — runs alone, after every other project,
       // to avoid corrupting concurrent tests' navigations/DOM state.
       name: "config-driven-mutation",
       use: { ...devices["Desktop Chrome"] },
-      testMatch: /path-card-config-driven\.spec\.ts/,
+      testMatch: /choice-card-config-driven\.spec\.ts/,
       dependencies: ["chromium", "mobile-chrome", "reduced-motion"],
-    },
-    {
-      // Same isolation rationale as config-driven-mutation above, for the
-      // ranches/invest/beef fixtures (specs/002-page-content-specification).
-      name: "hidden-sections-mutation",
-      use: { ...devices["Desktop Chrome"] },
-      testMatch: /hidden-sections-config-driven\.spec\.ts/,
-      dependencies: ["config-driven-mutation"],
     },
   ],
 });

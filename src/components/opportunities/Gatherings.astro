@@ -1,0 +1,32 @@
+---
+/**
+ * Gatherings (FR-OPP-007): the paragraph (its [TO COME] note is not shown),
+ * a photo of Villa Weiss once supplied, and "Apply for a seat", which opens
+ * the panel. Without JavaScript the form sits here instead (research R8).
+ */
+import Edit from "@/components/ui/Edit.astro";
+import Figure from "@/components/ui/Figure.astro";
+import GatheringForm from "@/components/forms/GatheringForm.astro";
+import type { OpportunitiesPage } from "@/lib/opportunities/schema";
+
+interface Props {
+  gatherings: OpportunitiesPage["gatherings"];
+}
+const { gatherings } = Astro.props;
+---
+
+<Edit aria-labelledby="gatherings-heading" data-section="gatherings">
+  <h2 slot="head" id="gatherings-heading" class="h2 t-paper" data-split>
+    {gatherings.heading}
+  </h2>
+  <p class="lede">{gatherings.body}</p>
+  {gatherings.photo && <Figure photo={gatherings.photo} />}
+  <button type="button" class="btn btn--light" data-panel-open="gathering" data-js-only>
+    <span class="btn__dot" aria-hidden="true"></span>
+    <span class="btn__label">{gatherings.cta.label}</span>
+    <span class="btn__dot" aria-hidden="true"></span>
+  </button>
+  <noscript>
+    <GatheringForm prefix="gathering-inline" labelledBy="gatherings-heading" />
+  </noscript>
+</Edit>

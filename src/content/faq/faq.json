@@ -1,0 +1,122 @@
+[
+  {
+    "id": "about-0",
+    "group": "about",
+    "order": 0,
+    "question": "Is Orbolo an NGO or a business?",
+    "answer": "A business. We work with non-profits on purpose: they keep us honest on impact, and we bring the business discipline.",
+    "locale": "en"
+  },
+  {
+    "id": "about-1",
+    "group": "about",
+    "order": 1,
+    "question": "How does Orbolo make money?",
+    "answer": "It depends on what we do for you. In Markets we work like a trader, buying and selling. For herds and estancias we charge fees for coordinating and managing them, and in some models a share of the sales. The details are in the data room.",
+    "locale": "en"
+  },
+  {
+    "id": "about-2",
+    "group": "about",
+    "order": 2,
+    "question": "Is it only about cattle?",
+    "answer": "Cattle come first, because they’re the catalyst. Honey, buffalo, native forestry and others are on the way.",
+    "locale": "en"
+  },
+  {
+    "id": "about-3",
+    "group": "about",
+    "order": 3,
+    "question": "Who checks what you claim?",
+    "answer": "Every animal carries an official ear tag registered with SENACSA, Paraguay’s animal-health authority. We’re members of the Roundtable for Sustainable Beef Paraguay. And you’re always welcome to come and see for yourself.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-0",
+    "group": "invest",
+    "order": 0,
+    "question": "How do I know my cattle are real?",
+    "answer": "Each one carries her official ear tag and is listed in your contract. Come and count them.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-1",
+    "group": "invest",
+    "order": 1,
+    "question": "What exactly do I own?",
+    "answer": "Specific animals, identified by ear tag, held for you by our Paraguayan subsidiary under an agreement that makes them yours, not the company’s.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-2",
+    "group": "invest",
+    "order": 2,
+    "question": "What returns can I expect?",
+    "answer": "That depends on the model and the market. In the data room we show realistic scenarios, bad years included.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-3",
+    "group": "invest",
+    "order": 3,
+    "question": "Which currency do I invest in?",
+    "answer": "Paraguay runs on two. The US dollar carries most land and cattle deals, while daily costs run in guaraníes. We explain what that means for your model in our call.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-4",
+    "group": "invest",
+    "order": 4,
+    "question": "What is the minimum?",
+    "answer": "It depends on the round. Early rounds can start smaller; larger ones are structured more formally.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-5",
+    "group": "invest",
+    "order": 5,
+    "question": "Can I get my capital out early?",
+    "answer": "It depends on the asset. Cattle are the more liquid one: if necessary, we can arrange a quick sale, though it comes at a cost. Land takes longer to sell.",
+    "locale": "en"
+  },
+  {
+    "id": "invest-6",
+    "group": "invest",
+    "order": 6,
+    "question": "Where are my cattle sold?",
+    "answer": "Into Paraguay’s cattle market, at market prices, to ranchers, meat packers and auctions.",
+    "locale": "en"
+  },
+  {
+    "id": "buy-0",
+    "group": "buy",
+    "order": 0,
+    "question": "Do you sell to households?",
+    "answer": "No. We work business to business, in container-sized orders.",
+    "locale": "en"
+  },
+  {
+    "id": "buy-1",
+    "group": "buy",
+    "order": 1,
+    "question": "Can you supply deforestation-free beef for the EU?",
+    "answer": "For each lot, we show what we can document, including deforestation-free status where it can be proven.",
+    "locale": "en"
+  },
+  {
+    "id": "buy-2",
+    "group": "buy",
+    "order": 2,
+    "question": "How long does delivery take, and which certifications can you offer?",
+    "answer": "It depends on the product, the plant and the destination. Tell us what you need, and we’ll confirm both with your quote.",
+    "locale": "en"
+  },
+  {
+    "id": "visit-0",
+    "group": "visit",
+    "order": 0,
+    "question": "Can I visit?",
+    "answer": "Yes, and we’d love that. We start with a call; then the invitation is ours, the travel is yours, and we help you plan it.",
+    "locale": "en"
+  }
+]

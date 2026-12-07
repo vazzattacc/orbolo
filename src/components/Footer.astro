@@ -1,28 +1,78 @@
 ---
+/**
+ * Footer (FR-FOOT-001…003). Two labelled link groups: the site links, and
+ * "Legal", which holds only approved legal documents and disappears while
+ * none is approved (spec 003 R5: getLegalDocument() returns undefined for a
+ * missing or unapproved document). Lists are code-level; labels are content.
+ * The newsletter form sits under its line (FR-NEWS-*).
+ */
 import { getLegalDocument } from "@/lib/legal/legal-repository";
+import { getSite } from "@/lib/site/site-repository";
 import { useI18n } from "@/i18n";
+import NewsletterForm from "./forms/NewsletterForm.astro";
 
-// FR-LEG-001: a link renders only when its destination page actually
-// ships — getLegalDocument() already collapses "missing" and "not yet
-// approved" into the same undefined signal (spec 003 R5), so this
-// component never re-checks an `approved` flag itself.
-const privacy = await getLegalDocument("privacy");
-const terms = await getLegalDocument("terms");
-const year = new Date().getFullYear();
-const { t } = useI18n(Astro.url);
+const { locale, path } = useI18n(Astro.url);
+const { footer } = await getSite(locale);
+const [imprint, privacy, terms] = await Promise.all([
+  getLegalDocument("imprint"),
+  getLegalDocument("privacy"),
+  getLegalDocument("terms"),
+]);
+
+const LINKS = [
+  { label: footer.links.capital, href: path("/capital") },
+  { label: footer.links.markets, href: path("/markets") },
+  { label: footer.links.opportunities, href: path("/opportunities") },
+  { label: footer.links.about, href: path("/about") },
+  { label: footer.links.media, href: path("/media") },
+];
+const LEGAL = [
+  imprint && { label: footer.legal.imprint, href: "/imprint" },
+  privacy && { label: footer.legal.privacy, href: "/privacy" },
+  terms && { label: footer.legal.terms, href: "/terms" },
+].filter((link): link is { label: string; href: string } => Boolean(link));
+
+const copyright = footer.copyright.replace("{year}", String(new Date().getFullYear()));
 ---
 
-<footer aria-label={t.footer.label} class="footer">
+<footer class="footer">
   <div class="footer__top">
-    <p class="script t-lime">{t.footer.tagline}</p>
-    <p class="caps">{t.footer.place}</p>
+    <div class="footer__about">
+      <p class="lede">{footer.line}</p>
+      <p class="caps">{footer.company}</p>
+    </div>
+    <div class="footer__news">
+      <p class="copy">{footer.newsletter}</p>
+      <NewsletterForm />
+    </div>
   </div>
   <div class="footer__bottom">
-    <span class="caps caps--sm">© {year} Orbolo</span>
-    <img class="footer__logo" src="/images/brand/logo-paper.svg" alt="Orbolo" width="470" height="219" loading="lazy" />
-    <span class="caps caps--sm footer__legal">
-      {privacy && <a href="/privacy" class="ulink">{t.footer.privacy}</a>}
-      {terms && <a href="/terms" class="ulink">{t.footer.terms}</a>}
-    </span>
+    <span class="caps caps--sm">{copyright}</span>
+    <img
+      class="footer__logo"
+      src="/images/brand/logo-paper.svg"
+      alt={footer.logoAlt}
+      width="470"
+      height="219"
+      loading="lazy"
+    />
+    <div class="footer__navs">
+      <nav aria-label={footer.linksLabel} class="footer__links caps caps--sm">
+        {LINKS.map((link) => (
+          <a href={link.href} class="ulink">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      {LEGAL.length > 0 && (
+        <nav aria-label={footer.legalLabel} class="footer__links caps caps--sm">
+          {LEGAL.map((link) => (
+            <a href={link.href} class="ulink">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </div>
   </div>
 </footer>

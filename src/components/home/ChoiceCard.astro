@@ -1,0 +1,77 @@
+---
+/**
+ * One Home card (FR-HOME-003/004; spec 001's flip rules kept). Front: photo
+ * and question. Back: the sentence and a real link labelled with the
+ * destination page's name, present in the DOM in every state so it works
+ * without JavaScript. src/scripts/choice-card.ts adds the flip. The card
+ * knows nothing about which card it is: everything comes from `card`.
+ */
+import Photo from "@/components/ui/Photo.astro";
+import type { ChoiceCard } from "@/lib/choices/choice-repository";
+import { getSite } from "@/lib/site/site-repository";
+import { useI18n } from "@/i18n";
+
+interface Props {
+  card: ChoiceCard;
+}
+
+const { card } = Astro.props;
+const backId = `${card.id}-back`;
+const { locale, path } = useI18n(Astro.url);
+const labels = (await getSite(locale)).card;
+const named = (template: string) => template.replace("{title}", card.title);
+---
+
+<li class="choice-card relative list-none" data-choice-card data-flipped="false">
+  <div class="choice-card__stage">
+    <div class="choice-card__flipper">
+      <div class="choice-card__face choice-card__face--front choice-card__front">
+        <span class="choice-card__image-wrap">
+          <Photo
+            photo={card.photo}
+            kind="card"
+            class="choice-card__image"
+            onerror="this.closest('.choice-card__image-wrap')?.classList.add('choice-card__image-wrap--fallback')"
+          />
+        </span>
+        <span class="choice-card__arrow" aria-hidden="true"></span>
+        <h3 class="choice-card__title">{card.title}</h3>
+        <button
+          type="button"
+          class="choice-card__trigger"
+          aria-expanded="false"
+          aria-controls={backId}
+          aria-label={named(labels.viewMore)}
+          data-choice-card-trigger
+        ></button>
+      </div>
+
+      <div
+        id={backId}
+        class="choice-card__face choice-card__face--back choice-card__back"
+        data-choice-card-back
+      >
+        <p class="choice-card__body">{card.body}</p>
+        <div class="choice-card__actions">
+          <a
+            href={path(card.destination)}
+            class="btn btn--dark choice-card__link"
+            data-choice-card-link
+          >
+            <span class="btn__dot" aria-hidden="true"></span>
+            <span class="btn__label">{card.linkLabel}</span>
+            <span class="btn__dot" aria-hidden="true"></span>
+          </a>
+          <button
+            type="button"
+            class="choice-card__close caps ulink min-h-[44px] min-w-[44px] cursor-pointer px-2"
+            aria-label={named(labels.flipBack)}
+            data-choice-card-close
+          >
+            {labels.back}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</li>

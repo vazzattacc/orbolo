@@ -3,9 +3,11 @@ import Layout from "../components/Layout.astro";
 import Hero from "../components/notfound/Hero.astro";
 import { getNotFoundContent } from "../lib/notFound/not-found-repository";
 
+// FR-404-6-001: title from pageMeta "/404" (any unknown URL renders here),
+// noindex, never in the sitemap.
 const content = await getNotFoundContent();
 ---
 
-<Layout title="Page not found — Orbolo" noindex>
-  <Hero {...content} />
+<Layout metaRoute="/404" noindex>
+  <Hero content={content} />
 </Layout>

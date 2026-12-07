@@ -1,5 +1,6 @@
 import { defineConfig, envField, sharpImageService } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import { REDIRECTS } from "./src/lib/site/redirects.ts";
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,6 +13,9 @@ export default defineConfig({
   // Privacy/Terms gating logic decide inclusion directly, rather than
   // relying on Astro's static-route discovery — spec 003 R11.)
   site: "https://orbolo.com",
+  // specs/006-site-restructure FR-GEN6-002: old routes. One list, also the
+  // source for the host's rules (src/lib/site/redirects.ts).
+  redirects: REDIRECTS,
   // specs/005-contact-form (research.md §26): `astro dev` encodes every photo
   // on every request, with no cache, and the e2e suite runs against it. AVIF
   // at the encoder's default effort takes 0.6–1.6 s per photo; at effort 0 it
@@ -22,7 +26,8 @@ export default defineConfig({
   // endpoint is configuration, never code. Unset = the form is not published.
   // A malformed URL fails the build instead of shipping a form that posts
   // nowhere. CONTACT_FORM_PREVIEW is honoured only by `astro dev`
-  // (src/lib/contact/gate.ts); .env.development sets both for local work.
+  // (src/lib/forms/gate.ts); only scripts/ensure-dev-server.mjs sets both,
+  // for the e2e run (specs/006-site-restructure research.md R6).
   env: {
     schema: {
       PUBLIC_CONTACT_ENDPOINT: envField.string({ context: "client", access: "public", optional: true, url: true }),

@@ -1,53 +1,49 @@
 ---
-import { photos } from "@/assets/photos";
-import { localeStaticPaths, useI18n } from "@/i18n";
+import { useI18n } from "@/i18n";
 import Layout from "@/components/Layout.astro";
-import PathGrid from "@/components/home/PathGrid.astro";
-import PhotoHero from "@/components/ui/PhotoHero.astro";
-import Btn from "@/components/ui/Btn.astro";
-import { getPaths } from "@/lib/paths/path-repository";
+import Hero from "@/components/shared/Hero.astro";
+import Story from "@/components/home/Story.astro";
+import CapitalNature from "@/components/home/CapitalNature.astro";
+import ChoiceGrid from "@/components/home/ChoiceGrid.astro";
+import Visit from "@/components/home/Visit.astro";
+import PartnerBand from "@/components/shared/PartnerBand.astro";
+import Closing from "@/components/shared/Closing.astro";
+import Faq from "@/components/home/Faq.astro";
+import { getHomePage } from "@/lib/home/home-repository";
+import { getChoiceCards } from "@/lib/choices/choice-repository";
+import { getFaqGroups } from "@/lib/faq/faq-repository";
+import { faqJsonLdScript } from "@/lib/faq/faq-jsonld";
+import { staticPathsFor } from "@/lib/site/published-locales";
 
-export const getStaticPaths = localeStaticPaths;
-const { locale, t } = useI18n(Astro.url);
-
-
-const paths = await getPaths(locale);
-// the strip repeats its words twice so the -50% loop is seamless
-const stripWords = paths.length > 0 ? paths.map((p) => p.targetAudience) : t.home.stripFallback;
-const stripLoop = [...stripWords, ...stripWords, ...stripWords, ...stripWords];
+// Home in deck order (FR-HOME-001, contracts/pages-ui.md).
+export const getStaticPaths = () => staticPathsFor("/");
+const { locale } = useI18n(Astro.url);
+const page = await getHomePage(locale);
+const cards = await getChoiceCards(locale);
+const faqGroups = await getFaqGroups(locale);
 ---
 
-<Layout title={t.home.title}>
-  <PhotoHero image={photos.pastureHerd} focus="50% 62%" focusNarrow="50% 55%" class="hero" scrollCue>
-    <h1 class="h1 t-paper" data-split>
-      {t.home.h1}
-    </h1>
-    <p class="script t-paper" aria-hidden="true">{t.home.tagline}</p>
-    <Fragment slot="side">
-      <p class="caps">
-        {t.home.side}
-      </p>
-      <Btn href="#paths" label={t.home.explore} variant="paper" />
-    </Fragment>
-  </PhotoHero>
+<Layout>
+  <script slot="head" type="application/ld+json" set:html={faqJsonLdScript(faqGroups)}></script>
+  <Hero {...page.hero} actions={page.hero.ctas} />
+  <Story story={page.story} />
+  <CapitalNature section={page.capitalNature} />
 
-  <div class="strip" aria-hidden="true">
-    <div class="strip__track">
-      {
-        stripLoop.map((word, i) => (
-          <>
-            <span class:list={["strip__word", { "strip__word--lime": i % 2 === 1 }]}>{word}</span>
-            <i />
-          </>
-        ))
-      }
-    </div>
-  </div>
-
-  <section id="paths" aria-labelledby="paths-heading" class="path-grid-section paths">
-    <h2 id="paths-heading" class="h2 t-lime" data-split>{t.home.findYourPath}</h2>
-    <PathGrid paths={paths} />
+  <section
+    aria-labelledby="choose-heading"
+    class="choice-grid-section choices"
+    data-section="choose"
+  >
+    <h2 id="choose-heading" class="sr-only">
+      {page.choose.heading}
+    </h2>
+    <ChoiceGrid cards={cards} />
   </section>
 
-  <script src="../../scripts/path-card-flip.ts"></script>
+  <Visit visit={page.visit} />
+  <PartnerBand />
+  <Closing closing={page.closing} />
+  <Faq faq={page.faq} groups={faqGroups} />
+
+  <script src="../../scripts/choice-card.ts"></script>
 </Layout>

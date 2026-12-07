@@ -1,0 +1,18 @@
+---
+/** "How ordering works" (FR-MKT-001): four steps as an ordered list, drawn as a timeline. */
+import Edit from "@/components/ui/Edit.astro";
+import StepList from "@/components/ui/StepList.astro";
+import type { MarketsPage } from "@/lib/markets/schema";
+
+interface Props {
+  order: MarketsPage["order"];
+}
+const { order } = Astro.props;
+---
+
+<Edit aria-labelledby="order-heading" data-section="order">
+  <h2 slot="head" id="order-heading" class="h2 t-lime" data-split>
+    {order.heading}
+  </h2>
+  <StepList steps={order.steps} variant="timeline" />
+</Edit>

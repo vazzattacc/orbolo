@@ -1,0 +1,28 @@
+---
+/**
+ * "What we supply" (FR-MKT-001/004): five tiles. No tile links anywhere
+ * (OQ-006-M2); a tile shows a photo only once a fitting one is supplied
+ * (research R13: none yet).
+ */
+import Photo from "@/components/ui/Photo.astro";
+import type { MarketsPage } from "@/lib/markets/schema";
+
+interface Props {
+  products: MarketsPage["products"];
+}
+const { products } = Astro.props;
+---
+
+<section class="sec sec--rule products" aria-labelledby="products-heading" data-section="products">
+  <h2 id="products-heading" class="h2 t-lime" data-split>
+    {products.heading}
+  </h2>
+  <ul class="tiles" role="list" data-reveal-group>
+    {products.tiles.map((tile) => (
+      <li class="tile">
+        {tile.photo && <Photo photo={tile.photo} kind="card" class="tile__photo" />}
+        <span class="tile__text">{tile.text}</span>
+      </li>
+    ))}
+  </ul>
+</section>

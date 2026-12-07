@@ -1,0 +1,38 @@
+---
+/**
+ * The visitor's time zone (FR-CON-004): a line saying which zone the times
+ * are in, and a list to change it. Built at build time (research R10); the
+ * script selects the zone the browser reports, adding it if the list lacks
+ * it. Without JavaScript the list starts at UTC. Only the IANA name is sent.
+ */
+import { timeZoneList } from "@/lib/forms/time-zones";
+
+interface Props {
+  prefix: string;
+  line: string;
+  label: string;
+}
+
+const { prefix, line, label } = Astro.props;
+const id = `${prefix}-timeZone`;
+const zones = timeZoneList();
+const [lineBefore, lineAfter = ""] = line.split("{zone}");
+---
+
+<div class="cform__field cform__zone" data-field="timeZone">
+  <p class="cform__hint" id={`${id}-line`}>
+    {lineBefore}
+    <span data-zone-name>UTC</span>
+    {lineAfter}
+  </p>
+  <label class="caps" for={id}>
+    {label}
+  </label>
+  <select id={id} name="timeZone" required aria-describedby={`${id}-line`} data-zone-select>
+    {zones.map((zone) => (
+      <option value={zone} selected={zone === "UTC"}>
+        {zone}
+      </option>
+    ))}
+  </select>
+</div>

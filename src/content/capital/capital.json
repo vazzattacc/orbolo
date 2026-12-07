@@ -1,0 +1,100 @@
+[
+  {
+    "id": "capital",
+    "hero": {
+      "headline": "Own a working herd in Paraguay. We do the work. You share the upside.",
+      "subline": "Real cattle, each with her ear tag and your name on the contract. Raised on grass by a team you can meet. Round two is open now.",
+      "cta": {
+        "kind": "call",
+        "label": "Request my 15-minute call",
+        "interest": "remote-rancher"
+      },
+      "photo": {
+        "name": "gaucho-nelore",
+        "alt": "",
+        "focus": "50% 60%"
+      }
+    },
+    "problem": {
+      "body": "Most impact investments ask you to trust a spreadsheet. You never see the asset. You never meet the people. And you never quite know where your money went. We built Remote Rancher to be the opposite."
+    },
+    "offer": {
+      "heading": "Here’s everything you get",
+      "stack": [
+        "Your own cattle, each with her official ear tag, listed in your contract",
+        "Every calf they bring, growing your herd year after year",
+        "A ranch team that does all the work, led by a veterinarian",
+        "Grass under native trees: no growth hormones, no unnecessary antibiotics, no deforestation",
+        "Regular updates from the ranch: photos, figures and news",
+        "An open invitation to visit and count your herd",
+        "A way out at each yearly sale: sell your herd, or hand it over"
+      ],
+      "effort": "Your part: one call, one contract. That’s it."
+    },
+    "proof": {
+      "heading": "Why you can trust it",
+      "body": "Round one closed its first full cycle. Not without complications, but successfully, and round two is built on what it taught us. Every animal is registered with SENACSA, Paraguay’s animal-health authority. We’re members of the Roundtable for Sustainable Beef Paraguay. And Estancia El Tapir, our showroom and testing ground, is open for you to see it all with your own eyes.",
+      "photos": [
+        {
+          "name": "orbolo-gauchos",
+          "alt": "Two riders on horseback beside a herd of cattle."
+        },
+        {
+          "name": "orbolo-herd",
+          "alt": "A dense herd of brown cattle in tall grass."
+        }
+      ]
+    },
+    "promise": {
+      "heading": "Our no-pressure promise",
+      "body": "Fifteen minutes, no sales marathon. If it isn’t right for you, we’ll say so, and you won’t hear from us again unless you want to."
+    },
+    "land": {
+      "heading": "Prefer land?",
+      "body": "Land is the heaviest asset there is: solid, lasting and slow to sell. It doesn’t fit every portfolio, which is why most people start with cattle and still make a real difference on the ground. But if land is what you want, or you already own an estancia, our ranch team, Ganadería a Pasto (GAPP), finds it, plans it with nature and runs it for you."
+    },
+    "risks": {
+      "heading": "What could go wrong",
+      "cards": [
+        {
+          "label": "Nature",
+          "body": "Drought, flood, fire and animal loss are part of ranching in the Chaco, and average losses are built into every model."
+        },
+        {
+          "label": "Markets",
+          "body": "Beef prices and the dollar–guaraní exchange rate can move during a cycle."
+        },
+        {
+          "label": "Liquidity",
+          "body": "Cattle are the more liquid asset: you can sell at each yearly sale, and if you need out sooner, we can arrange a quick sale, though that comes at a cost. Land takes longer."
+        }
+      ]
+    },
+    "urgency": {
+      "heading": "Why now",
+      "body": "Our rounds roll. Each one is sized to the interest: when enough people are in, we buy the herds and the next round opens, so nobody waits long. But every round has its limit, and the sooner you’re in, the sooner your herd is out on the grass."
+    },
+    "closing": {
+      "line": "Here’s the deal: 15 minutes, no obligation. If it fits, we open the data room together.",
+      "cta": {
+        "kind": "call",
+        "label": "Request my 15-minute call",
+        "interest": "remote-rancher"
+      },
+      "photos": [
+        {
+          "name": "brahman-four",
+          "alt": ""
+        },
+        {
+          "name": "grazing-bright",
+          "alt": ""
+        },
+        {
+          "name": "cows-bells",
+          "alt": ""
+        }
+      ]
+    }
+  }
+]

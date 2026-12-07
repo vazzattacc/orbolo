@@ -1,0 +1,28 @@
+---
+/**
+ * Home story (FR-HOME-001): one section, the heading held on the left, the
+ * four paragraphs on the right with a photo between each pair. A photo that
+ * isn't supplied is simply left out (FR-GEN6-005).
+ */
+import Edit from "@/components/ui/Edit.astro";
+import Figure from "@/components/ui/Figure.astro";
+import type { HomePage } from "@/lib/home/schema";
+
+interface Props {
+  story: HomePage["story"];
+}
+
+const { story } = Astro.props;
+---
+
+<Edit aria-labelledby="story-heading" data-section="story" class="story">
+  <h2 slot="head" id="story-heading" class="h2 t-lime" data-split>
+    {story.heading}
+  </h2>
+  {story.paragraphs.map((paragraph, i) => (
+    <>
+      <p class={i === 0 ? "lede" : "copy"}>{paragraph}</p>
+      {i < story.paragraphs.length - 1 && story.photos[i] && <Figure photo={story.photos[i]} />}
+    </>
+  ))}
+</Edit>

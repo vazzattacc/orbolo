@@ -1,0 +1,26 @@
+---
+import { useI18n } from "@/i18n";
+import Layout from "@/components/Layout.astro";
+import Hero from "@/components/shared/Hero.astro";
+import Closing from "@/components/shared/Closing.astro";
+import TextSection from "@/components/capital/TextSection.astro";
+import Products from "@/components/markets/Products.astro";
+import Ordering from "@/components/markets/Ordering.astro";
+import { getMarketsPage } from "@/lib/markets/markets-repository";
+import { staticPathsFor } from "@/lib/site/published-locales";
+
+// Markets in deck order (FR-MKT-001, contracts/pages-ui.md). Both "Request a
+// quote" buttons render nothing until the order page exists (FR-ORD-003).
+export const getStaticPaths = () => staticPathsFor("/markets");
+const { locale } = useI18n(Astro.url);
+const page = await getMarketsPage(locale);
+---
+
+<Layout>
+  <Hero {...page.hero} actions={[page.hero.cta]} />
+  <Products products={page.products} />
+  <TextSection id="possible" heading={page.possible.heading} body={page.possible.body} />
+  <TextSection id="why" heading={page.why.heading} body={page.why.body} tone="lime" />
+  <Ordering order={page.order} />
+  <Closing closing={page.closing} next={page.closing.next} />
+</Layout>

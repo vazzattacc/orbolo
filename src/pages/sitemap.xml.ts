@@ -1,22 +1,23 @@
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
 import { getLegalDocument } from "../lib/legal/legal-repository";
+import { getAllPageMeta } from "../lib/pageMeta/page-meta-repository";
 
 /**
- * FR-SEO-008 / SC-005: a literal /sitemap.xml listing every shipped,
- * indexable public page — the 404 route is simply never a pageMeta entry
- * (spec 003 R8), so it can never appear here by construction, and
- * Privacy/Terms are included only once getLegalDocument() actually
- * resolves for them, matching the same gating Footer.astro uses
- * (spec 003 R5).
+ * A literal /sitemap.xml listing exactly the published, indexable pages
+ * (spec 003 FR-SEO-008, kept by spec 006 FR-SEO6-002/003). Only routes with an
+ * indexable pageMeta entry are listed, so redirects, the 404 page, the result
+ * pages and unpublished Spanish pages never appear. Imprint, Privacy and Terms
+ * appear once getLegalDocument() resolves for them, the same gate the footer
+ * uses (spec 003 R5).
  */
 export const GET: APIRoute = async ({ site }) => {
-  const pageMetaEntries = await getCollection("pageMeta");
-  const routes = pageMetaEntries.filter((entry) => entry.data.indexable).map((entry) => entry.data.route);
+  const routes = (await getAllPageMeta())
+    .filter((entry) => entry.indexable)
+    .map((entry) => entry.route);
 
-  const [privacy, terms] = await Promise.all([getLegalDocument("privacy"), getLegalDocument("terms")]);
-  if (privacy) routes.push("/privacy");
-  if (terms) routes.push("/terms");
+  for (const kind of ["imprint", "privacy", "terms"] as const) {
+    if (await getLegalDocument(kind)) routes.push(`/${kind}`);
+  }
 
   const urls = routes
     .map((route) => `  <url><loc>${new URL(route, site).href}</loc></url>`)

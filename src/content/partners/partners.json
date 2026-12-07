@@ -1,0 +1,27 @@
+[
+  {
+    "id": "roundtable-sustainable-beef-paraguay",
+    "name": "Roundtable for Sustainable Beef Paraguay",
+    "order": 1,
+    "locale": "en",
+    "qualifier": "(member)"
+  },
+  {
+    "id": "crea",
+    "name": "CREA",
+    "order": 2,
+    "locale": "en"
+  },
+  {
+    "id": "ganaderia-a-pasto",
+    "name": "Ganadería a Pasto (GAPP)",
+    "order": 3,
+    "locale": "en"
+  },
+  {
+    "id": "estancia-el-tapir",
+    "name": "Estancia El Tapir",
+    "order": 4,
+    "locale": "en"
+  }
+]

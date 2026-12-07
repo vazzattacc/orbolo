@@ -4,23 +4,26 @@
  * scroll (motion.ts). Default slot sits top-left, `foot` bottom-right.
  */
 import type { HTMLAttributes } from "astro/types";
-import type { Photo as PhotoSource } from "@/assets/photos";
+import type { PhotoRef } from "@/lib/shared/schemas";
 import Photo from "./Photo.astro";
 
 interface Props extends HTMLAttributes<"section"> {
-  /** A path into public/ (kept photo) or a replacement from src/assets/photos. */
-  image: string | PhotoSource;
-  /** CSS object-position for the photo's subject; `focusNarrow` applies at ≤ 991px. */
-  focus?: string;
-  focusNarrow?: string;
+  /** Decorative: its `alt` is empty. */
+  photo: PhotoRef;
 }
 
-const { image, focus, focusNarrow, class: className, ...rest } = Astro.props;
+const { photo, class: className, ...rest } = Astro.props;
 ---
 
 <section class:list={["band", className]} {...rest}>
-  <Photo class="band__bg" image={image} alt="" kind="band" focus={focus} focusNarrow={focusNarrow} />
+  <Photo class="band__bg" photo={{ ...photo, alt: "" }} kind="band" />
   <div class="band__shade" aria-hidden="true"></div>
-  <div class="band__head"><slot /></div>
-  {Astro.slots.has("foot") && <div class="band__foot" data-reveal><slot name="foot" /></div>}
+  <div class="band__head">
+    <slot />
+  </div>
+  {Astro.slots.has("foot") && (
+    <div class="band__foot" data-reveal>
+      <slot name="foot" />
+    </div>
+  )}
 </section>

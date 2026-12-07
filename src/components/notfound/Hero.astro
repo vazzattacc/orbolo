@@ -1,18 +1,18 @@
 ---
-import PhotoHero from "@/components/ui/PhotoHero.astro";
-import Btn from "@/components/ui/Btn.astro";
+import Hero from "@/components/shared/Hero.astro";
+import type { NotFoundContent } from "@/lib/notFound/schema";
 
 interface Props {
-  heading: string;
-  body: string;
-  homeLinkLabel: string;
+  content: NotFoundContent;
 }
 
-const { heading, body, homeLinkLabel } = Astro.props;
+const { content } = Astro.props;
 ---
 
-<PhotoHero image="/images/site/orbolo-walk.jpg" center>
-  <h1 class="h1 h1--xl t-paper" data-split>{heading}</h1>
-  <p class="caps max-w-[28em]">{body}</p>
-  <div><Btn href="/" label={homeLinkLabel} variant="paper" /></div>
-</PhotoHero>
+<Hero
+  headline={content.headline}
+  subline={content.body}
+  actions={[{ kind: "link", label: content.cta.label, href: "/" }]}
+  photo={content.photo}
+  center
+/>

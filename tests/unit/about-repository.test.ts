@@ -1,27 +1,31 @@
 import { describe, expect, it } from "vitest";
 import { getAboutPage } from "../../src/lib/about/about-repository";
-import { getMetric } from "../../src/lib/metrics/metrics-repository";
+import { aboutPageSchema } from "../../src/lib/about/schema";
 
+// specs/006-site-restructure FR-ABOUT-001…005
 describe("getAboutPage", () => {
-  it("returns the about page content with every required field populated", async () => {
+  it("returns the four chapters, the quote and the cycle", async () => {
     const page = await getAboutPage();
-
-    expect(page.hero.lede.length).toBeGreaterThan(0);
-    expect(page.story.paragraphs.length).toBeGreaterThan(0);
-    expect(page.howTheGroupWorks.roles.length).toBeGreaterThan(0);
-    expect(page.faq.items.length).toBeGreaterThan(0);
-    expect(page.closing.ctas.length).toBeGreaterThan(0);
+    expect([page.ch1, page.ch2, page.ch3, page.ch4].map((c) => c.heading)).toEqual([
+      "Chapter 1 – How it began",
+      "Chapter 2 – The founder",
+      "Chapter 3 – The Chaco, split in two",
+      "Chapter 4 – What we’re building now",
+    ]);
+    expect(page.ch2.quote.attribution).toBe("– Florian Senger-Weiss");
+    expect(page.pillars.parts.map((p) => p.label)).toEqual([
+      "Capital",
+      "Production",
+      "Markets",
+      "Education",
+    ]);
   });
 
-  it("only references metrics that exist, so every figure renders with its date", async () => {
+  it("requires exactly four cycle parts and six glossary terms", async () => {
     const page = await getAboutPage();
-    expect(await getMetric(page.whereWeAre.animalCountMetricKey)).toBeDefined();
-    expect(await getMetric(page.whereWeAre.gappHectaresMetricKey)).toBeDefined();
-  });
-
-  it("never names Orbolo as the party that takes the money (brief §1)", async () => {
-    const text = JSON.stringify(await getAboutPage()).toLowerCase();
-    expect(text).not.toContain("invest");
-    expect(text).not.toContain("verdant");
+    const three = { ...page, pillars: { ...page.pillars, parts: page.pillars.parts.slice(1) } };
+    expect(aboutPageSchema.safeParse(three).success).toBe(false);
+    const five = { ...page, glossary: { ...page.glossary, items: page.glossary.items.slice(1) } };
+    expect(aboutPageSchema.safeParse(five).success).toBe(false);
   });
 });

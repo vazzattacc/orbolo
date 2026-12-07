@@ -1,0 +1,41 @@
+[
+  {
+    "id": "capital",
+    "title": "Looking to invest?",
+    "body": "Put your capital into real assets that grow: cattle today, more asset classes on the way.",
+    "linkLabel": "Capital",
+    "destination": "/capital",
+    "photo": {
+      "name": "orbolo-gauchos",
+      "alt": "Two riders on horseback beside a herd of cattle."
+    },
+    "order": 1,
+    "locale": "en"
+  },
+  {
+    "id": "markets",
+    "title": "Looking for a supplier?",
+    "body": "Get market access to beef, tallow, leather and more from Paraguay, made to your specification.",
+    "linkLabel": "Markets",
+    "destination": "/markets",
+    "photo": {
+      "name": "orbolo-herd",
+      "alt": "A dense herd of brown cattle in tall grass."
+    },
+    "order": 2,
+    "locale": "en"
+  },
+  {
+    "id": "opportunities",
+    "title": "Want to be part of it?",
+    "body": "Back a project, join a gathering, bring your skills.",
+    "linkLabel": "Opportunities",
+    "destination": "/opportunities",
+    "photo": {
+      "name": "orbolo-palms",
+      "alt": "Palm trees over tall grass under a blue sky."
+    },
+    "order": 3,
+    "locale": "en"
+  }
+]

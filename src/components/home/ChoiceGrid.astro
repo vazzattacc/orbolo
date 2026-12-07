@@ -1,0 +1,18 @@
+---
+import type { ChoiceCard as ChoiceCardData } from "@/lib/choices/choice-repository";
+import ChoiceCard from "./ChoiceCard.astro";
+
+interface Props {
+  cards: ChoiceCardData[];
+}
+
+const { cards } = Astro.props;
+---
+
+{cards.length > 0 && (
+  <ul class="choice-grid" data-reveal-group>
+    {cards.map((card) => (
+      <ChoiceCard card={card} />
+    ))}
+  </ul>
+)}

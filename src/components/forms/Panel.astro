@@ -1,0 +1,36 @@
+---
+/**
+ * A modal panel on the native <dialog> (FR-CON-007, research R7). The browser
+ * makes the page inert, keeps focus inside, closes on Esc (and the Android
+ * Back gesture where it counts as a close request) and returns focus to the
+ * opener; src/scripts/panels.ts opens it with showModal(). No role, no
+ * aria-modal, no focus trap of our own (MWG dialog guide). The visible close
+ * button is a `method="dialog"` form. `data-lenis-prevent` lets the panel
+ * scroll while smooth scrolling is stopped.
+ */
+import { getSite } from "@/lib/site/site-repository";
+import { useI18n } from "@/i18n";
+
+interface Props {
+  id: string;
+  /** The id of the panel's h2. */
+  titleId: string;
+}
+
+const { id, titleId } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const { panel } = await getSite(locale);
+---
+
+<dialog id={id} class="panel" aria-labelledby={titleId} data-lenis-prevent>
+  <div class="panel__head">
+    <form method="dialog">
+      <button type="submit" class="panel__close caps" data-panel-close>
+        {panel.close}
+      </button>
+    </form>
+  </div>
+  <div class="panel__body">
+    <slot />
+  </div>
+</dialog>

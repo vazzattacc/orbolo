@@ -1,0 +1,22 @@
+[
+  {
+    "id": "media",
+    "headline": "Media kit",
+    "body": {
+      "before": "Writing about Orbolo? Here’s everything you need: our logos, the El Tapir logo, photos, a short introduction, the founder’s bio and a fact sheet. For interviews, use our ",
+      "link": {
+        "kind": "call",
+        "label": "contact form",
+        "interest": "press"
+      },
+      "after": " and choose “Press”."
+    },
+    "introLabel": "Short introduction",
+    "intro": "Orbolo is the operator on the ground for regenerative food and fibre in Paraguay’s Gran Chaco. It connects capital, producers and buyers, starting with cattle raised on grass under native trees. Founded by Florian Senger-Weiss, whose family’s cattle history in Paraguay goes back to 1889.",
+    "downloads": [],
+    "photo": {
+      "name": "pasture-top",
+      "alt": ""
+    }
+  }
+]

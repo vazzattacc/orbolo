@@ -1,0 +1,63 @@
+[
+  {
+    "id": "site",
+    "skipToContent": "Skip to content",
+    "languageNames": {
+      "en": "English",
+      "es": "Español"
+    },
+    "nav": {
+      "label": "Primary",
+      "logo": "Orbolo home",
+      "language": "Language",
+      "links": {
+        "capital": "Capital",
+        "markets": "Markets",
+        "opportunities": "Opportunities",
+        "about": "About us"
+      },
+      "callButton": "Request a call"
+    },
+    "footer": {
+      "line": "Regenerative food and fibre from Paraguay’s Gran Chaco.",
+      "company": "An Austrian company with local subsidiaries in Paraguay.",
+      "linksLabel": "Footer",
+      "links": {
+        "capital": "Capital",
+        "markets": "Markets",
+        "opportunities": "Opportunities",
+        "about": "About us",
+        "media": "Media kit"
+      },
+      "legalLabel": "Legal",
+      "legal": {
+        "imprint": "Imprint",
+        "privacy": "Privacy",
+        "terms": "Terms"
+      },
+      "newsletter": "News from the ranch, a few times a year.",
+      "copyright": "© {year} Orbolo",
+      "logoAlt": "Orbolo"
+    },
+    "card": {
+      "viewMore": "View more about {title}",
+      "back": "Back",
+      "flipBack": "Flip the {title} card back"
+    },
+    "partnerBand": {
+      "label": "Partners",
+      "pause": "Pause",
+      "play": "Play"
+    },
+    "panel": {
+      "close": "Close"
+    },
+    "metric": {
+      "asOf": "as of",
+      "units": {
+        "ha": "ha",
+        "animals": "animals"
+      }
+    }
+  }
+]

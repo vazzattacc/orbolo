@@ -1,0 +1,25 @@
+---
+/** "Words we use" (FR-ABOUT-004): a fold, closed at load, holding the six terms as a description list. */
+import Disclosure from "@/components/ui/Disclosure.astro";
+import type { AboutPage } from "@/lib/about/schema";
+
+interface Props {
+  glossary: AboutPage["glossary"];
+}
+const { glossary } = Astro.props;
+---
+
+<section class="sec sec--rule glossary" aria-label={glossary.heading} data-section="glossary">
+  <div class="faq glossary__fold">
+    <Disclosure summary={glossary.heading}>
+      <dl class="glossary__list">
+        {glossary.items.map((item) => (
+          <div class="glossary__item">
+            <dt class="caps t-lime">{item.term}</dt>
+            <dd class="copy">{item.definition}</dd>
+          </div>
+        ))}
+      </dl>
+    </Disclosure>
+  </div>
+</section>

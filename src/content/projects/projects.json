@@ -1,0 +1,42 @@
+[
+  {
+    "id": "remote-beekeeper",
+    "projectId": "remote-beekeeper",
+    "name": "Remote Beekeeper",
+    "line": "Your own hives among native trees. A local beekeeper does the work; you get the honey and the stories.",
+    "order": 1,
+    "locale": "en"
+  },
+  {
+    "id": "buffalo",
+    "projectId": "buffalo",
+    "name": "Buffalo",
+    "line": "Your own buffalo herd, raised like our cattle: on grass, under native trees, no growth hormones.",
+    "order": 2,
+    "locale": "en"
+  },
+  {
+    "id": "native-forest",
+    "projectId": "native-forest",
+    "name": "Native forest",
+    "line": "Bring the Chaco’s own trees back, and watch them grow in every update.",
+    "order": 3,
+    "locale": "en"
+  },
+  {
+    "id": "education",
+    "projectId": "education",
+    "name": "Education",
+    "line": "Help train the next generation of cowboys, foresters and land managers.",
+    "order": 4,
+    "locale": "en"
+  },
+  {
+    "id": "amazon-to-chaco",
+    "projectId": "amazon-to-chaco",
+    "name": "From the Amazon to the Chaco",
+    "line": "Back the alliances that protect the rain both forests depend on.",
+    "order": 5,
+    "locale": "en"
+  }
+]

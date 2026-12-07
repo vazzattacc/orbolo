@@ -1,0 +1,43 @@
+---
+import { useI18n } from "@/i18n";
+import Layout from "@/components/Layout.astro";
+import Hero from "@/components/shared/Hero.astro";
+import ActionLink from "@/components/ui/ActionLink.astro";
+import { getMediaPage } from "@/lib/media/media-repository";
+import { staticPathsFor } from "@/lib/site/published-locales";
+
+// The media kit (FR-MEDIA-001): headline, the paragraph (its "contact form"
+// opens the call panel with Press preselected), the 50-word introduction,
+// and one download per file, only once the file exists (none yet).
+export const getStaticPaths = () => staticPathsFor("/media");
+const { locale } = useI18n(Astro.url);
+const page = await getMediaPage(locale);
+---
+
+<Layout>
+  <Hero headline={page.headline} photo={page.photo} />
+  <section class="sec sec--rule media" data-section="body">
+    <p class="lede">
+      {page.body.before}
+      <ActionLink action={page.body.link} />
+      {page.body.after}
+    </p>
+    <div class="media__intro" role="group" aria-labelledby="media-intro-label">
+      <p id="media-intro-label" class="caps t-lime">
+        {page.introLabel}
+      </p>
+      <p class="media__intro-text">{page.intro}</p>
+    </div>
+    {page.downloads.length > 0 && (
+      <ul class="media__downloads" role="list">
+        {page.downloads.map((file) => (
+          <li>
+            <a href={file.href} download class="text-link">
+              {file.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>

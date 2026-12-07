@@ -1,0 +1,82 @@
+---
+/**
+ * "Apply for a seat" (FR-OPP-007): name, email, which gathering, and what
+ * they would bring (one or two lines, required). Used once in the panel and
+ * once inside <noscript> in the Gatherings section (research R8).
+ */
+import { useI18n } from "@/i18n";
+import { getForms, getFormGate } from "@/lib/forms/forms-repository";
+import { FIELDS, LIMITS } from "@/lib/forms/rules";
+import FormShell from "./FormShell.astro";
+import Field from "./Field.astro";
+import ChoiceGroup from "./ChoiceGroup.astro";
+
+interface Props {
+  prefix: string;
+  labelledBy: string;
+  inPanel?: boolean;
+}
+
+const { prefix, labelledBy, inPanel = false } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const forms = await getForms(locale);
+const gate = await getFormGate();
+const { gathering } = forms;
+const messages = {
+  fields: FIELDS.gathering,
+  gatherings: gathering.options.map((o) => o.id),
+  errors: {
+    name: forms.errors.name,
+    email: forms.errors.email,
+    gathering: { ...forms.errors.gathering, invalid: forms.messages.invalidChoice },
+    bring: forms.errors.bring,
+  },
+};
+---
+
+<FormShell
+  type="gathering"
+  prefix={prefix}
+  gate={gate}
+  forms={forms}
+  labelledBy={labelledBy}
+  sendLabel={gathering.button}
+  success={gathering.success}
+  messages={messages}
+  page="/opportunities"
+>
+  <Field
+    prefix={prefix}
+    name="name"
+    label={gathering.fields.name}
+    required
+    maxlength={LIMITS.name.max}
+    autocomplete="name"
+    autofocus={inPanel}
+  />
+  <Field
+    prefix={prefix}
+    name="email"
+    type="email"
+    label={gathering.fields.email}
+    required
+    maxlength={LIMITS.email.max}
+    autocomplete="email"
+  />
+  <ChoiceGroup
+    prefix={prefix}
+    name="gathering"
+    legend={gathering.fields.gathering}
+    options={gathering.options.map((o) => ({ value: o.id, label: o.label }))}
+    required
+  />
+  <Field
+    prefix={prefix}
+    name="bring"
+    type="textarea"
+    rows={2}
+    label={gathering.fields.bring}
+    required
+    maxlength={LIMITS.bring.max}
+  />
+</FormShell>

@@ -1,0 +1,25 @@
+---
+/** "Why you can trust it" (FR-CAP-001): the paragraph with its proof photos. */
+import Edit from "@/components/ui/Edit.astro";
+import Figure from "@/components/ui/Figure.astro";
+import type { CapitalPage } from "@/lib/capital/schema";
+
+interface Props {
+  proof: CapitalPage["proof"];
+}
+const { proof } = Astro.props;
+---
+
+<Edit aria-labelledby="proof-heading" data-section="proof">
+  <h2 slot="head" id="proof-heading" class="h2 t-paper" data-split>
+    {proof.heading}
+  </h2>
+  <p class="lede">{proof.body}</p>
+  {proof.photos.length > 0 && (
+    <div class="proof__photos">
+      {proof.photos.map((photo) => (
+        <Figure photo={photo} />
+      ))}
+    </div>
+  )}
+</Edit>

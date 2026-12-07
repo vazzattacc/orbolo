@@ -1,0 +1,41 @@
+---
+/**
+ * "Bring something" (FR-OPP-008): four short lines. Partnering, skills and
+ * introductions open the Request a call panel with their interest
+ * preselected (FR-CON-006); the idea line holds the idea box (FR-IDEA-001).
+ * The two "Let’s talk" buttons carry distinct accessible names (FR-A11Y6-007).
+ */
+import ActionBtn from "@/components/ui/ActionBtn.astro";
+import IdeaForm from "@/components/forms/IdeaForm.astro";
+import type { OpportunitiesPage } from "@/lib/opportunities/schema";
+
+interface Props {
+  join: OpportunitiesPage["join"];
+}
+const { join } = Astro.props;
+const lines = [join.partner, join.skills];
+---
+
+<section class="sec sec--rule join" aria-labelledby="join-heading" data-section="join">
+  <h2 id="join-heading" class="h2 t-lime" data-split>
+    {join.heading}
+  </h2>
+  <ul class="join__lines" role="list">
+    {lines.map((line) => (
+      <li class="join__line">
+        <p class="lede">{line.text}</p>
+        <ActionBtn action={line.action} ariaLabel={line.name} />
+      </li>
+    ))}
+    <li class="join__line join__line--idea">
+      <p class="lede" id="idea-line">
+        {join.idea.text}
+      </p>
+      <IdeaForm labelledBy="idea-line" />
+    </li>
+    <li class="join__line">
+      <p class="lede">{join.introduce.text}</p>
+      <ActionBtn action={join.introduce.action} ariaLabel={join.introduce.name} />
+    </li>
+  </ul>
+</section>

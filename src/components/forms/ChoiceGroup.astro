@@ -1,0 +1,43 @@
+---
+/**
+ * A radio or checkbox group with its legend (FR-CON-001 #3–5). The group is
+ * the element that carries errors; its first option has its own id so an
+ * error-summary link can move focus to it.
+ */
+interface Props {
+  prefix: string;
+  name: string;
+  legend: string;
+  options: Array<{ value: string; label: string }>;
+  kind?: "radio" | "checkbox";
+  required?: boolean;
+}
+
+const { prefix, name, legend, options, kind = "radio", required = false } = Astro.props;
+const id = `${prefix}-${name}`;
+---
+
+<fieldset
+  class:list={["cform__field", "cform__group", { "cform__group--row": kind === "checkbox" }]}
+  id={id}
+  data-field={name}
+  aria-labelledby={`${id}-legend`}
+>
+  <legend class="caps" id={`${id}-legend`}>
+    {legend}
+  </legend>
+  <div class="cform__options">
+    {options.map((option, i) => (
+      <label class="cform__choice">
+        <input
+          type={kind}
+          name={name}
+          value={option.value}
+          id={i === 0 ? `${id}-first` : undefined}
+          required={kind === "radio" && required ? true : undefined}
+        />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

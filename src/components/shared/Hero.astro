@@ -1,0 +1,48 @@
+---
+/**
+ * A page's opening photo hero: the headline is the page's only h1
+ * (FR-A11Y6-005), the subline and buttons sit at the side.
+ */
+import PhotoHero from "@/components/ui/PhotoHero.astro";
+import ActionBtn from "@/components/ui/ActionBtn.astro";
+import type { Action, PhotoRef } from "@/lib/shared/schemas";
+
+interface Props {
+  headline: string;
+  subline?: string;
+  actions?: Action[];
+  photo: PhotoRef;
+  center?: boolean;
+  trail?: boolean;
+  /** An id for the h1, when something is labelled by it (the /contact form). */
+  headlineId?: string;
+}
+
+const {
+  headline,
+  subline,
+  actions = [],
+  photo,
+  center = false,
+  trail = false,
+  headlineId,
+} = Astro.props;
+---
+
+<PhotoHero photo={photo} center={center} trail={trail} class="hero" data-section="hero">
+  <h1 class="h1 t-paper" id={headlineId} data-split>
+    {headline}
+  </h1>
+  {(subline || actions.length > 0) && (
+    <Fragment slot="side">
+      {subline && <p class="lede">{subline}</p>}
+      {actions.length > 0 && (
+        <div class="hero__ctas">
+          {actions.map((action, i) => (
+            <ActionBtn action={action} variant={i === 0 ? "paper" : "light"} />
+          ))}
+        </div>
+      )}
+    </Fragment>
+  )}
+</PhotoHero>

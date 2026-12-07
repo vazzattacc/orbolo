@@ -1,0 +1,131 @@
+---
+/**
+ * The frame every form shares (specs/006-site-restructure FR-FORM-001…007,
+ * contracts/forms-ui.md). Native first: with the gate open it posts to the
+ * endpoint as an ordinary form; with it closed it is a `method="dialog"`
+ * form without an action, so pressing Send sends nothing anywhere and puts
+ * nothing in a URL, with or without JavaScript (FR-GATE6-001, research R5).
+ * src/scripts/forms.ts adds validation, sending and the result states; the
+ * layout loads it, not this component: a form inside <noscript> (the project
+ * cards) would otherwise carry the script tag there in dev, where it never runs.
+ *
+ * Every id starts with `prefix`, so several forms can share a page. All
+ * wording comes in through props and the `messages` island.
+ */
+import Btn from "@/components/ui/Btn.astro";
+import { useI18n } from "@/i18n";
+import { getLegalDocument } from "@/lib/legal/legal-repository";
+import type { FormGate } from "@/lib/forms/gate";
+import type { FormType } from "@/lib/forms/rules";
+import type { Forms } from "@/lib/forms/schema";
+
+interface Props {
+  type: FormType;
+  prefix: string;
+  gate: FormGate;
+  forms: Forms;
+  /** The form's accessible name: the id of a visible heading, or a label. */
+  labelledBy?: string;
+  label?: string;
+  sendLabel: string;
+  success: string;
+  /** Read by forms.ts: error messages per field and code, plus extras. */
+  messages: Record<string, unknown>;
+  /** Contact only: the sentence with the team address after a failure. */
+  emailLead?: string;
+  hidden?: Record<string, string>;
+  class?: string;
+  /** The page the form is on, sent with it (FR-FORM-004). */
+  page?: string;
+}
+
+const {
+  type,
+  prefix,
+  gate,
+  forms,
+  labelledBy,
+  label,
+  sendLabel,
+  success,
+  messages,
+  emailLead,
+  hidden = {},
+  class: className,
+  page,
+} = Astro.props;
+const { locale } = useI18n(Astro.url);
+const privacy = await getLegalDocument("privacy");
+const contactEmail = gate.sends ? gate.contactEmail : undefined;
+const [leadBefore, leadAfter = ""] = (emailLead ?? "").split("{email}");
+
+const island = JSON.stringify({
+  type,
+  prefix,
+  titlePrefix: forms.messages.titlePrefix,
+  inlinePrefix: forms.messages.inlinePrefix,
+  sendLabel,
+  sending: forms.messages.sending,
+  failure: forms.error,
+  ...messages,
+}).replace(/</g, "\\u003c");
+const pagePath = page ?? Astro.url.pathname.replace(/\/$/, "") ?? "/";
+---
+
+<div class:list={["form-root", className]} data-form-root={type}>
+  <div class="cform__summary" data-form-summary tabindex="-1" hidden>
+    <h2 class="h3">{forms.messages.summaryHeading}</h2>
+    <ul role="list"></ul>
+  </div>
+
+  <form
+    class="cform"
+    data-form={type}
+    data-form-gate={gate.sends ? "open" : "closed"}
+    method={gate.sends ? "post" : "dialog"}
+    action={gate.sends ? gate.endpoint : undefined}
+    data-astro-reload
+    aria-labelledby={labelledBy}
+    aria-label={labelledBy ? undefined : label}
+  >
+    <slot />
+
+    {/* Honeypot (005 FR-FIELD-003): off-screen, out of the tab order and the accessibility tree; bots fill it. */}
+    <div class="form-hp" aria-hidden="true">
+      <input name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="form" value={type} />
+    <input type="hidden" name="locale" value={locale} />
+    <input type="hidden" name="page" value={pagePath || "/"} />
+    <input type="hidden" name="renderedAt" value="" />
+    {Object.entries(hidden).map(([name, value]) => (
+      <input type="hidden" name={name} value={value} />
+    ))}
+
+    <p class="cform__privacy" data-form-consent>
+      {forms.consent.text}
+      {privacy && <a href="/privacy">{forms.consent.linkLabel}</a>}
+    </p>
+
+    <div class="cform__send">
+      <Btn type="submit" label={sendLabel} variant="light" data-form-send />
+      <p class="sr-only" role="status" aria-live="polite" data-form-status></p>
+    </div>
+
+    <div class="cform__failure" data-form-failure hidden>
+      <p data-form-failure-text></p>
+      {contactEmail && emailLead && (
+        <p>
+          {leadBefore}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          {leadAfter}
+        </p>
+      )}
+    </div>
+  </form>
+
+  <p class="cform__success lede" data-form-success tabindex="-1" hidden>
+    {success}
+  </p>
+  <script type="application/json" data-form-messages set:html={island}></script>
+</div>

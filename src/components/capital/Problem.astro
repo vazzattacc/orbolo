@@ -1,0 +1,11 @@
+---
+/** "The problem" (FR-CAP-001/004): one short paragraph on the darkest forest. The label is never shown. */
+interface Props {
+  body: string;
+}
+const { body } = Astro.props;
+---
+
+<section class="sec problem" data-section="problem">
+  <p class="problem__body">{body}</p>
+</section>

@@ -1,0 +1,37 @@
+---
+/**
+ * "Capital and nature" (FR-HOME-001, FR-HOME-008): one paragraph and a strip
+ * of seven labels. An icon shows beside a label only once its file is
+ * supplied; icons are decorative.
+ */
+import type { HomePage } from "@/lib/home/schema";
+
+interface Props {
+  section: HomePage["capitalNature"];
+}
+
+const { section } = Astro.props;
+---
+
+<section
+  class="sec sec--rule capnat"
+  aria-labelledby="capital-nature-heading"
+  data-section="capital-nature"
+>
+  <div class="capnat__text">
+    <h2 id="capital-nature-heading" class="h2 t-paper" data-split>
+      {section.heading}
+    </h2>
+    <p class="lede" data-reveal>
+      {section.body}
+    </p>
+  </div>
+  <ul class="capnat__strip" role="list" data-reveal-group>
+    {section.icons.map((item) => (
+      <li class="capnat__item">
+        {item.icon && <img src={item.icon} alt="" aria-hidden="true" class="capnat__icon" />}
+        <span class="caps">{item.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -6,41 +6,37 @@
  * page's mouse trail (motion.ts).
  */
 import type { HTMLAttributes } from "astro/types";
-import type { Photo as PhotoSource } from "@/assets/photos";
-import { useI18n } from "@/i18n";
+import type { PhotoRef } from "@/lib/shared/schemas";
 import Photo from "./Photo.astro";
 
 interface Props extends HTMLAttributes<"section"> {
-  /** A path into public/ (kept photo) or a replacement from src/assets/photos. */
-  image: string | PhotoSource;
-  /** CSS object-position for the photo's subject; `focusNarrow` applies at ≤ 991px. */
-  focus?: string;
-  focusNarrow?: string;
+  /** Decorative: its `alt` is empty. */
+  photo: PhotoRef;
   center?: boolean;
   trail?: boolean;
-  scrollCue?: boolean;
 }
 
-const { image, focus, focusNarrow, center = false, trail = false, scrollCue = false, class: className, ...rest } = Astro.props;
-const { t } = useI18n(Astro.url);
+const { photo, center = false, trail = false, class: className, ...rest } = Astro.props;
 ---
 
-<section class:list={["phero", { "phero--center": center }, className]} data-trail={trail ? "" : undefined} {...rest}>
+<section
+  class:list={["phero", { "phero--center": center }, className]}
+  data-trail={trail ? "" : undefined}
+  {...rest}
+>
   <div class="phero__media" aria-hidden="true">
-    <Photo image={image} alt="" kind="hero" focus={focus} focusNarrow={focusNarrow} />
+    <Photo photo={{ ...photo, alt: "" }} kind="hero" />
   </div>
   <div class="phero__shade" aria-hidden="true"></div>
   <div class="phero__inner">
-    <div class="phero__title"><slot /></div>
-    {Astro.slots.has("side") && <div class="phero__side"><slot name="side" /></div>}
-  </div>
-  {
-    scrollCue && (
-      <div class="phero__scroll caps caps--sm" aria-hidden="true">
-        <i />
-        {t.scroll}
+    <div class="phero__title">
+      <slot />
+    </div>
+    {Astro.slots.has("side") && (
+      <div class="phero__side">
+        <slot name="side" />
       </div>
-    )
-  }
+    )}
+  </div>
   <slot name="after" />
 </section>

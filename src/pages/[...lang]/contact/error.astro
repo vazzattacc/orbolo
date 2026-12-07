@@ -1,44 +1,47 @@
 ---
-import { localeStaticPaths, useI18n } from "@/i18n";
+import { useI18n } from "@/i18n";
 import Layout from "@/components/Layout.astro";
 import Btn from "@/components/ui/Btn.astro";
 import PhotoHero from "@/components/ui/PhotoHero.astro";
-import { getContactFormGate, getContactPage } from "@/lib/contact/contact-repository";
+import { getContactPage } from "@/lib/contact/contact-repository";
+import { getForms, getFormGate } from "@/lib/forms/forms-repository";
+import { staticPathsFor } from "@/lib/site/published-locales";
 
-// Reached only without JavaScript, when the endpoint answers a native form
-// post with a redirect here (FR-PAGE-002). Gated and unindexed exactly like
-// thanks.astro.
+// FR-CON-010: reached only without JavaScript, when the endpoint redirects a
+// failed native post here. Built and unindexed exactly like thanks.astro.
 export async function getStaticPaths() {
-  const gate = await getContactFormGate();
-  return gate.live ? localeStaticPaths() : [];
+  const gate = await getFormGate();
+  return gate.sends ? staticPathsFor("/contact/error") : [];
 }
 
 const { locale } = useI18n(Astro.url);
-const { errorPage, failure } = await getContactPage(locale);
-const gate = await getContactFormGate();
-const contactEmail = gate.live ? gate.contactEmail : undefined;
-const [emailLeadBefore, emailLeadAfter = ""] = failure.emailLead.split("{email}");
+const content = await getContactPage(locale);
+const forms = await getForms(locale);
+const gate = await getFormGate();
+const contactEmail = gate.sends ? gate.contactEmail : undefined;
+const [leadBefore, leadAfter = ""] = content.emailLead.split("{email}");
 ---
 
-<Layout title={errorPage.title}>
-  <PhotoHero image="/images/site/brahman-four.jpg" center>
-    <h1 class="h1 h1--xl t-paper" data-split>
-      {errorPage.h1}
+<Layout>
+  <PhotoHero photo={content.photo} center data-section="hero">
+    <h1 class="h1 t-paper" data-split>
+      {content.errorPage.h1}
     </h1>
     <p class="lede">
-      {errorPage.body}{" "}
+      {forms.error}
       {contactEmail && (
         <>
-          {emailLeadBefore}
+          {" "}
+          {leadBefore}
           <a class="cform__link" href={`mailto:${contactEmail}`}>
             {contactEmail}
           </a>
-          {emailLeadAfter}
+          {leadAfter}
         </>
       )}
     </p>
     <div>
-      <Btn href="/contact" label={errorPage.backLabel} variant="paper" />
+      <Btn href="/contact" label={content.errorPage.backLabel} variant="paper" />
     </div>
   </PhotoHero>
 </Layout>

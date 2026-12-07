@@ -1,0 +1,30 @@
+---
+/** Team (FR-ABOUT-003): the intro and each member's name; role and photo only once supplied. */
+import Photo from "@/components/ui/Photo.astro";
+import { useI18n } from "@/i18n";
+import { getTeam } from "@/lib/team/team-repository";
+import type { AboutPage } from "@/lib/about/schema";
+
+interface Props {
+  team: AboutPage["team"];
+}
+const { team } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const members = await getTeam(locale);
+---
+
+<section class="sec sec--rule team" aria-labelledby="team-heading" data-section="team">
+  <h2 id="team-heading" class="h2 t-lime" data-split>
+    {team.heading}
+  </h2>
+  <p class="lede">{team.intro}</p>
+  <ul class="team__grid" role="list" data-reveal-group>
+    {members.map((member) => (
+      <li class="team__member">
+        {member.photo && <Photo photo={member.photo} kind="card" class="team__photo" />}
+        <p class="team__name">{member.name}</p>
+        {member.role && <p class="caps caps--sm">{member.role}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

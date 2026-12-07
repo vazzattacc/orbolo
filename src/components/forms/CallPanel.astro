@@ -1,0 +1,22 @@
+---
+/**
+ * The Request a call panel (FR-CON-007), in the layout of every page except
+ * /contact, where the form is the page itself (FR-CON-008). Every "Request a
+ * call" button opens it (src/scripts/panels.ts, loaded by the layout).
+ */
+import { useI18n } from "@/i18n";
+import { getContactPage } from "@/lib/contact/contact-repository";
+import Panel from "./Panel.astro";
+import ContactForm from "./ContactForm.astro";
+
+const { locale } = useI18n(Astro.url);
+const content = await getContactPage(locale);
+---
+
+<Panel id="panel-call" titleId="panel-call-title">
+  <h2 id="panel-call-title" class="h2 t-lime">
+    {content.headline}
+  </h2>
+  <p class="copy">{content.subline}</p>
+  <ContactForm prefix="call" labelledBy="panel-call-title" inPanel />
+</Panel>

@@ -1,0 +1,31 @@
+---
+import { useI18n } from "@/i18n";
+import Layout from "@/components/Layout.astro";
+import Hero from "@/components/shared/Hero.astro";
+import Closing from "@/components/shared/Closing.astro";
+import Problem from "@/components/capital/Problem.astro";
+import Offer from "@/components/capital/Offer.astro";
+import Proof from "@/components/capital/Proof.astro";
+import TextSection from "@/components/capital/TextSection.astro";
+import PreferLand from "@/components/capital/PreferLand.astro";
+import Risks from "@/components/capital/Risks.astro";
+import { getCapitalPage } from "@/lib/capital/capital-repository";
+import { staticPathsFor } from "@/lib/site/published-locales";
+
+// Capital in deck order (FR-CAP-001, contracts/pages-ui.md).
+export const getStaticPaths = () => staticPathsFor("/capital");
+const { locale } = useI18n(Astro.url);
+const page = await getCapitalPage(locale);
+---
+
+<Layout>
+  <Hero {...page.hero} actions={[page.hero.cta]} />
+  <Problem body={page.problem.body} />
+  <Offer offer={page.offer} />
+  <Proof proof={page.proof} />
+  <TextSection id="promise" heading={page.promise.heading} body={page.promise.body} tone="lime" />
+  <PreferLand land={page.land} />
+  <Risks risks={page.risks} />
+  <TextSection id="urgency" heading={page.urgency.heading} body={page.urgency.body} tone="lime" />
+  <Closing closing={page.closing} />
+</Layout>

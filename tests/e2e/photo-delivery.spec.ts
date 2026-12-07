@@ -1,24 +1,14 @@
 import { expect, test } from "@playwright/test";
+import { PHOTO_NAMES } from "../../src/assets/photos/names";
 
 // specs/005-contact-form — FR-IMG-TEST-002 (quickstart.md scenario 16):
 // loading priority (FR-IMG-007) and responsive delivery (FR-IMG-006), as
 // markup. The byte budgets are checked on the production build
 // (photo-budget-production.spec.ts).
-const PAGES = [
-  "/",
-  "/invest",
-  "/beef",
-  "/land",
-  "/about",
-  "/contact",
-  "/es",
-  "/es/invest",
-  "/es/beef",
-  "/es/land",
-  "/es/about",
-  "/es/contact",
-];
-const REPLACEMENTS = ["pasture-herd", "calves-sky", "corral-cow", "cows-bells", "cow-grazing"];
+// specs/006-site-restructure: every page with a photo; Spanish pages are not built.
+const PAGES = ["/", "/capital", "/markets", "/opportunities", "/about", "/media", "/contact"];
+// copied kept photos narrower than the second size rung of their slot
+const SMALL: string[] = ["orbolo-walk", "orbolo-cattle-shade"];
 
 for (const route of PAGES) {
   test(`${route}: the hero is the only high-priority image and is never lazy; every other photo is lazy`, async ({
@@ -50,8 +40,16 @@ for (const route of PAGES) {
   });
 }
 
-for (const route of ["/", "/invest", "/beef", "/land", "/about"]) {
-  test(`${route}: replaced photos offer AVIF then WebP, in several widths, with sizes and reserved dimensions`, async ({
+for (const route of [
+  "/",
+  "/capital",
+  "/markets",
+  "/opportunities",
+  "/about",
+  "/media",
+  "/contact",
+]) {
+  test(`${route}: photos offer AVIF then WebP, in several widths, with sizes and reserved dimensions`, async ({
     page,
   }) => {
     await page.goto(route);
@@ -60,7 +58,7 @@ for (const route of ["/", "/invest", "/beef", "/land", "/about"]) {
 
     for (const picture of pictures) {
       const name = await picture.locator("img").getAttribute("data-photo");
-      expect(REPLACEMENTS).toContain(name);
+      expect(PHOTO_NAMES).toContain(name);
 
       const sources = await picture.locator("source").evaluateAll((els) =>
         els.map((s) => ({
@@ -87,7 +85,10 @@ for (const route of ["/", "/invest", "/beef", "/land", "/about"]) {
 
       for (const source of sources) {
         const widths = [...source.srcset.matchAll(/ (\d+)w/g)].map((m) => Number(m[1]));
-        expect(widths.length, `${name}: several widths`).toBeGreaterThanOrEqual(2);
+        // a kept photo smaller than the second rung has only its own width
+        expect(widths.length, `${name}: several widths`).toBeGreaterThanOrEqual(
+          SMALL.includes(name!) ? 1 : 2,
+        );
         expect(Math.max(...widths), `${name}: nothing wider than 2560px`).toBeLessThanOrEqual(2560);
         expect(source.sizes, `${name}: sizes`).toBeTruthy();
       }
@@ -129,7 +130,15 @@ test("portrait phones are offered the tall frame of a hero; landscape screens th
 // whose size comes from CSS. (The page's total layout-shift score is not used
 // here: the web fonts swapping in move text by a hair, which is not an image
 // shift and predates this feature.)
-for (const route of ["/", "/invest", "/beef", "/land", "/about"]) {
+for (const route of [
+  "/",
+  "/capital",
+  "/markets",
+  "/opportunities",
+  "/about",
+  "/media",
+  "/contact",
+]) {
   test(`${route}: the layout is identical with and without the photos loaded`, async ({
     browser,
   }) => {
@@ -156,7 +165,9 @@ for (const route of ["/", "/invest", "/beef", "/land", "/about"]) {
       const boxes = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            "main > *, main section, .phero__media, .split__media, .band__bg, .cta__collage > *, img[data-photo]",
+            // a card hides a photo that fails on purpose (its fallback, spec 001
+            // FR-022); its box, not the image, must keep its size
+            "main > *, main section, .phero__media, .split__media, .band__bg, .cta__collage > *, img[data-photo]:not([data-choice-card] img), .choice-card__image-wrap",
           ),
         ].map((el) => {
           const r = el.getBoundingClientRect();
@@ -184,7 +195,7 @@ for (const route of ["/", "/invest", "/beef", "/land", "/about"]) {
 // priority, and for no other image at high priority. (Chrome's Largest
 // Contentful Paint metric ignores images that cover the whole viewport, so
 // the metric itself cannot be used to identify the hero photo.)
-for (const route of ["/", "/invest", "/beef"]) {
+for (const route of ["/", "/capital", "/markets"]) {
   test(`${route}: the hero photo is requested at high priority, and no other image is`, async ({
     page,
   }) => {

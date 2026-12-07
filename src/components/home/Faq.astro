@@ -1,0 +1,40 @@
+---
+/**
+ * The Home FAQ (FR-HOME-006): four groups, each a heading over its
+ * questions. Every question is a native disclosure, closed at load. The
+ * matching structured data is emitted by the page (faq-jsonld.ts).
+ */
+import Edit from "@/components/ui/Edit.astro";
+import Disclosure from "@/components/ui/Disclosure.astro";
+import type { FaqGroup } from "@/lib/faq/faq-repository";
+import type { HomePage } from "@/lib/home/schema";
+
+interface Props {
+  faq: HomePage["faq"];
+  groups: FaqGroup[];
+}
+
+const { faq, groups } = Astro.props;
+---
+
+<Edit aria-labelledby="faq-heading" data-section="faq">
+  <h2 slot="head" id="faq-heading" class="h2 t-paper" data-split>
+    {faq.heading}
+  </h2>
+  <div class="faq-groups">
+    {groups.map((group) => (
+      <div class="faq-group" role="group" aria-labelledby={`faq-${group.id}`}>
+        <h3 id={`faq-${group.id}`} class="caps t-lime">
+          {faq.groups[group.id]}
+        </h3>
+        <div class="faq">
+          {group.items.map((item) => (
+            <Disclosure summary={item.question}>
+              <p class="copy">{item.answer}</p>
+            </Disclosure>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</Edit>

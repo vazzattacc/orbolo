@@ -1,0 +1,123 @@
+[
+  {
+    "id": "home",
+    "hero": {
+      "headline": "Investing in nature is a smart business decision.",
+      "subline": "Your capital can earn and leave the land healthier at the same time. We make it happen on the ground.",
+      "ctas": [
+        {
+          "kind": "link",
+          "label": "See the opportunities",
+          "href": "/opportunities"
+        },
+        {
+          "kind": "call",
+          "label": "Request a call"
+        }
+      ],
+      "photo": {
+        "name": "pasture-herd",
+        "alt": "",
+        "focus": "50% 62%",
+        "focusNarrow": "50% 55%"
+      }
+    },
+    "story": {
+      "heading": "Make the best farm the norm",
+      "paragraphs": [
+        "You probably know one. The farm where the soil holds water after rain, the animals graze calmly, and the books balance even in a dry year. We’d like that farm to stop being the exception.",
+        "Good intentions haven’t been enough. Much of the money meant for nature, from philanthropy to impact investment, never quite reaches the ground. The land is far away, hard to check, and run by people the funders never meet. So we became the people on the ground.",
+        "Every generation of farmers had its tools: first machines, then chemistry. Ours are sensors, satellites and data, alongside what Indigenous people and old ranchers have known for centuries. We don’t bolt them onto old models. We build new value chains around them.",
+        "We started small, with farmers in Europe, and watched the methods work. Then we went looking for room to grow, and found it in Paraguay’s Gran Chaco: a landscape big enough for the idea."
+      ],
+      "photos": [
+        {
+          "name": "shade-tree",
+          "alt": "Three cattle in a sunny pasture beside a tree."
+        },
+        {
+          "name": "nelore-herd",
+          "alt": "A white cow looking at the camera, with a white herd behind it."
+        },
+        {
+          "name": "pasture-top",
+          "alt": "Green pasture with cattle and trees, seen from above."
+        }
+      ]
+    },
+    "capitalNature": {
+      "heading": "Capital and nature, on the same side",
+      "body": "Working with nature isn’t a sacrifice. It’s an edge. Land run this way costs less to keep, rides out drought better and holds its own at today’s prices. A premium for quality is the cherry on top. Carbon and biodiversity credits? The cherry on the cherry.",
+      "icons": [
+        {
+          "label": "Lower costs"
+        },
+        {
+          "label": "Resilience"
+        },
+        {
+          "label": "Market access"
+        },
+        {
+          "label": "Lasting value"
+        },
+        {
+          "label": "A real asset"
+        },
+        {
+          "label": "Carbon"
+        },
+        {
+          "label": "Biodiversity"
+        }
+      ]
+    },
+    "choose": {
+      "heading": "Your part in it"
+    },
+    "visit": {
+      "heading": "It’s unique. Come and see it.",
+      "body": "Paraguay is a long way from most people. That’s exactly why we’re happy to walk you through everything on a call, and to invite you to experience it first-hand. Estancia El Tapir is our showroom and testing ground: always improving, and teaching us something new every season. We’ll gladly introduce you to other corners of Paraguay too.",
+      "photos": [
+        {
+          "name": "orbolo-walk",
+          "alt": "Two people walking through tall grass towards trees."
+        },
+        {
+          "name": "orbolo-cattle-shade",
+          "alt": "A herd of cattle under a wide tree."
+        }
+      ]
+    },
+    "closing": {
+      "line": "Every good project starts with a conversation.",
+      "cta": {
+        "kind": "call",
+        "label": "Request a call"
+      },
+      "photos": [
+        {
+          "name": "brahman-four",
+          "alt": ""
+        },
+        {
+          "name": "florian",
+          "alt": ""
+        },
+        {
+          "name": "cow-grazing",
+          "alt": ""
+        }
+      ]
+    },
+    "faq": {
+      "heading": "FAQ",
+      "groups": {
+        "about": "About Orbolo",
+        "invest": "Investing",
+        "buy": "Market access",
+        "visit": "Visiting"
+      }
+    }
+  }
+]

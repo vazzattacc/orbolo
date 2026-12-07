@@ -1,0 +1,23 @@
+---
+/** "What could go wrong" (FR-CAP-001): three cards, Nature, Markets, Liquidity. */
+import type { CapitalPage } from "@/lib/capital/schema";
+
+interface Props {
+  risks: CapitalPage["risks"];
+}
+const { risks } = Astro.props;
+---
+
+<section class="sec sec--rule risks" aria-labelledby="risks-heading" data-section="risks">
+  <h2 id="risks-heading" class="h2 t-paper" data-split>
+    {risks.heading}
+  </h2>
+  <ul class="cards cards--stagger" role="list" data-reveal-group>
+    {risks.cards.map((card) => (
+      <li class="card">
+        <h3 class="h3 t-lime">{card.label}</h3>
+        <p class="copy">{card.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>

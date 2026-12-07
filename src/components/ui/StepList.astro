@@ -1,0 +1,24 @@
+---
+/**
+ * A numbered list of steps (Markets' ordering, Opportunities' "How it
+ * works"). `timeline`: a vertical line joining the steps; `line`: the steps
+ * side by side on wide screens, stacked on narrow ones (FR-OPP-001).
+ */
+interface Props {
+  steps: string[];
+  variant?: "timeline" | "line";
+}
+
+const { steps, variant = "timeline" } = Astro.props;
+---
+
+<ol class:list={["steps", `steps--${variant}`]} data-reveal-group>
+  {steps.map((step, i) => (
+    <li class="steps__item">
+      <span class="steps__num" aria-hidden="true">
+        {String(i + 1).padStart(2, "0")}
+      </span>
+      <span class="steps__text">{step}</span>
+    </li>
+  ))}
+</ol>

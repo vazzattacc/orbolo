@@ -1,0 +1,44 @@
+---
+/**
+ * One About chapter (FR-ABOUT-001): heading, text and its photo, side by
+ * side; the founder's chapter adds his quote. Without a photo the chapter is
+ * a plain text section (FR-GEN6-005).
+ */
+import Split from "@/components/ui/Split.astro";
+import Edit from "@/components/ui/Edit.astro";
+import type { PhotoRef } from "@/lib/shared/schemas";
+
+interface Props {
+  id: string;
+  heading: string;
+  body: string;
+  photo?: PhotoRef;
+  reverse?: boolean;
+  tone?: "paper" | "lime";
+}
+
+const { id, heading, body, photo, reverse = false, tone = "lime" } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+{photo ? (
+  <Split photo={photo} reverse={reverse} aria-labelledby={headingId} data-section={id}>
+    <h2 id={headingId} class:list={["h2", `t-${tone}`]} data-split>
+      {heading}
+    </h2>
+    <p class="lede">{body}</p>
+    {Astro.slots.has("default") && (
+      <Fragment slot="foot">
+        <slot />
+      </Fragment>
+    )}
+  </Split>
+) : (
+  <Edit aria-labelledby={headingId} data-section={id}>
+    <h2 slot="head" id={headingId} class:list={["h2", `t-${tone}`]} data-split>
+      {heading}
+    </h2>
+    <p class="lede">{body}</p>
+    <slot />
+  </Edit>
+)}

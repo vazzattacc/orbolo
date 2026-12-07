@@ -1,0 +1,58 @@
+---
+/**
+ * Renders a content `Action` (src/lib/shared/schemas.ts) as the site's button,
+ * so no component decides where a button goes (Constitution VIII):
+ *
+ * - `link`: a link; an arrow, when set, is visible and hidden from assistive
+ *   technology (FR-OPP-002);
+ * - `call`: a link to /contact (with ?interest= when the button preselects
+ *   one) that src/scripts/panels.ts turns into the Request a call panel;
+ * - `order`: nothing while the order page is unpublished (FR-ORD-003).
+ */
+import { useI18n } from "@/i18n";
+import type { Action } from "@/lib/shared/schemas";
+import { isOrderPublished } from "@/lib/site/order";
+
+type Variant = "light" | "paper" | "dark";
+
+interface Props {
+  action: Action;
+  variant?: Variant;
+  class?: string;
+  /** Overrides the accessible name; must start with the visible label (WCAG 2.5.3). */
+  ariaLabel?: string;
+}
+
+const { action, variant = "light", class: className, ariaLabel } = Astro.props;
+const { path } = useI18n(Astro.url);
+
+let href: string | undefined;
+let panel: { "data-panel-open": "call"; "data-interest"?: string } | undefined;
+if (action.kind === "link") {
+  href = path(action.href);
+} else if (action.kind === "call") {
+  href = path(action.interest ? `/contact?interest=${action.interest}` : "/contact");
+  panel = {
+    "data-panel-open": "call",
+    ...(action.interest ? { "data-interest": action.interest } : {}),
+  };
+} else if (isOrderPublished()) {
+  href = path("/markets/order");
+}
+---
+
+{href && (
+  <a
+    href={href}
+    class:list={["btn", `btn--${variant}`, className]}
+    aria-label={ariaLabel}
+    {...panel}
+  >
+    <span class="btn__dot" aria-hidden="true" />
+    <span class="btn__label">
+      {action.label}
+      {action.kind === "link" && action.arrow && <span aria-hidden="true"> {action.arrow}</span>}
+    </span>
+    <span class="btn__dot" aria-hidden="true" />
+  </a>
+)}

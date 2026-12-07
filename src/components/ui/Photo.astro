@@ -1,50 +1,46 @@
 ---
 /**
- * One shell photo (PhotoHero, Band, Split, CtaCollage). Not a shell itself:
- * the shells use it so the delivery rules live in one place
- * (specs/005-contact-form/contracts/photo-delivery-ui.md).
+ * One library photo (src/assets/photos), drawn for a shell or a figure. The
+ * delivery rules live here only (specs/005-contact-form/contracts/photo-delivery-ui.md,
+ * kept for every 006 slot by FR-IMG6-002):
  *
- * - A path string is a kept photo in public/: one <img>, as before.
- * - A `Photo` is a replacement from src/assets/photos: a <picture> with AVIF
- *   and WebP sources and a JPEG fallback, in several widths. Where the photo
- *   has a wide and a tall frame, portrait phones and tablets get the tall one.
+ * - a <picture> with AVIF and WebP sources and a JPEG fallback, in several
+ *   widths; where the photo has a wide and a tall frame, portrait phones and
+ *   tablets get the tall one;
+ * - `sizes` states how wide the image is actually drawn. Photos fill their box
+ *   with object-fit: cover, so that is the larger of the box's width and its
+ *   height times the photo's aspect ratio, never just "100vw";
+ * - the hero photo is the page's LCP image: fetchpriority="high", never lazy.
+ *   Every other photo is lazy and leaves priority to the browser.
  *
- * `sizes` states how wide the image is actually drawn. These photos fill
- * their box with object-fit: cover, so that is the larger of the box's width
- * and the box's height times the photo's aspect ratio, never just "100vw".
- *
- * The hero photo is the page's LCP image: fetchpriority="high" and never
- * lazy. Every other photo is lazy and leaves priority to the browser.
- *
- * `class` goes on the outermost element (the <picture>, or the <img> for a
- * kept photo): motion.ts and global.css position and animate that element.
+ * `class` goes on the <picture>: motion.ts and global.css position and
+ * animate that element. `onerror` is passed to the <img> (the card fallback).
  */
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
-import type { Photo } from "@/assets/photos";
+import { getPhoto } from "@/assets/photos";
+import type { PhotoRef } from "@/lib/shared/schemas";
 
-type Kind = "hero" | "band" | "split" | "collage";
+type Kind = "hero" | "band" | "split" | "collage" | "card" | "figure";
 
 interface Props {
-  image: string | Photo;
-  alt: string;
+  photo: PhotoRef;
   kind: Kind;
-  /** CSS object-position: where the photo's subject sits. */
-  focus?: string;
-  /** The same, at ≤ 991px. */
-  focusNarrow?: string;
   class?: string;
+  onerror?: string;
 }
 
-const { image, alt, kind, focus, focusNarrow, class: className } = Astro.props;
+const { photo: ref, kind, class: className, onerror } = Astro.props;
+const { alt, focus, focusNarrow } = ref;
+const photo = getPhoto(ref.name);
 
-// SC-009 is tested against these: a phone never needs more than the tall
-// 1080 rung, and nothing wider than 2560 is ever produced.
 const WIDTHS: Record<Kind, { wide: number[]; tall: number[] }> = {
   hero: { wide: [960, 1440, 1920, 2560], tall: [480, 720, 1080] },
   band: { wide: [960, 1440, 1920, 2560], tall: [480, 720, 1080] },
   split: { wide: [960, 1440, 1920, 2560], tall: [480, 720, 1080, 1440] },
   collage: { wide: [480, 720], tall: [480, 720] },
+  card: { wide: [480, 720, 960], tall: [480, 720] },
+  figure: { wide: [480, 720, 960, 1440], tall: [480, 720, 1080] },
 };
 const QUALITY = { avif: 45, webp: 70, jpeg: 80 } as const;
 const TALL_MEDIA = "(max-width: 991px) and (orientation: portrait)";
@@ -61,11 +57,22 @@ function sizesFor(frame: ImageMetadata, narrow: boolean): string {
       return `(max-width: 991px) max(100vw, ${vh(62)}), max(50vw, ${vh(100)})`;
     case "collage": // a square: 19.5vw, or 73% of the column on small screens
       return "(max-width: 991px) 73vw, 20vw";
+    case "card": // the photo inset on a Home card: 56% of a card a third of the page wide
+      return "(max-width: 991px) 56vw, 18vw";
+    case "figure": // a photo in a text column: half the page, the full column on small screens
+      return "(max-width: 991px) 100vw, 50vw";
   }
 }
 
 async function ladder(frame: ImageMetadata, narrow: boolean) {
-  const widths = WIDTHS[kind][narrow ? "tall" : "wide"].filter((w) => w <= frame.width);
+  const ladderFor = WIDTHS[kind][narrow ? "tall" : "wide"];
+  const rungs = ladderFor.filter((w) => w <= frame.width);
+  // a kept photo can stop between two rungs (1400 px between 960 and 1440):
+  // then its own width is the top rung, so wide screens get every pixel it has
+  const widths =
+    frame.width < ladderFor[ladderFor.length - 1] && !rungs.includes(frame.width)
+      ? [...rungs, frame.width]
+      : rungs;
   const [avif, webp, jpeg] = await Promise.all(
     (["avif", "webp", "jpeg"] as const).map((format) =>
       getImage({
@@ -87,64 +94,43 @@ const style =
     .filter(Boolean)
     .join("; ") || undefined;
 
-const photo = typeof image === "string" ? undefined : image;
-if (photo && !photo.wide && !photo.tall) {
+if (!photo.wide && !photo.tall) {
   throw new Error(`Photo "${photo.name}" has no frame`);
 }
-// Split and collage boxes are portrait or square on every screen, so they take
-// the tall frame alone. Hero and band change shape with the screen, so they
-// take the wide frame and, for portrait screens, the tall one as well.
-const tallOnly = kind === "split" || kind === "collage";
-const mainFrame = photo
-  ? tallOnly
-    ? (photo.tall ?? photo.wide)
-    : (photo.wide ?? photo.tall)
-  : undefined;
-const main = mainFrame ? await ladder(mainFrame, mainFrame === photo?.tall) : undefined;
-const tall = !tallOnly && photo?.wide && photo.tall ? await ladder(photo.tall, true) : undefined;
+// Split, collage and card boxes are portrait or square on every screen, so
+// they take the tall frame alone. Hero, band and figure change shape with the
+// screen, so they take the wide frame and, for portrait screens, the tall one.
+const tallOnly = kind === "split" || kind === "collage" || kind === "card";
+const mainFrame = (tallOnly ? (photo.tall ?? photo.wide) : (photo.wide ?? photo.tall))!;
+const main = await ladder(mainFrame, mainFrame === photo.tall);
+const tall = !tallOnly && photo.wide && photo.tall ? await ladder(photo.tall, true) : undefined;
 ---
 
-{typeof image === "string" ? (
+<picture class={className}>
+  {tall &&
+    (["avif", "webp", "jpeg"] as const).map((format) => (
+      <source
+        media={TALL_MEDIA}
+        type={`image/${format}`}
+        srcset={tall[format].srcSet.attribute}
+        sizes={tall.sizes}
+        width={tall.frame.width}
+        height={tall.frame.height}
+      />
+    ))}
+  <source type="image/avif" srcset={main.avif.srcSet.attribute} sizes={main.sizes} />
+  <source type="image/webp" srcset={main.webp.srcSet.attribute} sizes={main.sizes} />
   <img
-    class={className}
-    src={image}
+    src={main.jpeg.src}
+    srcset={main.jpeg.srcSet.attribute}
+    sizes={main.sizes}
+    width={main.frame.width}
+    height={main.frame.height}
     alt={alt}
     decoding="async"
-    data-photo={image
-      .split("/")
-      .pop()
-      ?.replace(/\.[^.]+$/, "")}
+    data-photo={photo.name}
     style={style}
+    onerror={onerror}
     {...priority}
   />
-) : (
-  main && (
-    <picture class={className}>
-      {tall &&
-        (["avif", "webp", "jpeg"] as const).map((format) => (
-          <source
-            media={TALL_MEDIA}
-            type={`image/${format}`}
-            srcset={tall[format].srcSet.attribute}
-            sizes={tall.sizes}
-            width={tall.frame.width}
-            height={tall.frame.height}
-          />
-        ))}
-      <source type="image/avif" srcset={main.avif.srcSet.attribute} sizes={main.sizes} />
-      <source type="image/webp" srcset={main.webp.srcSet.attribute} sizes={main.sizes} />
-      <img
-        src={main.jpeg.src}
-        srcset={main.jpeg.srcSet.attribute}
-        sizes={main.sizes}
-        width={main.frame.width}
-        height={main.frame.height}
-        alt={alt}
-        decoding="async"
-        data-photo={image.name}
-        style={style}
-        {...priority}
-      />
-    </picture>
-  )
-)}
+</picture>

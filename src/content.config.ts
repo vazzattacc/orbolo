@@ -1,76 +1,49 @@
 import { defineCollection } from "astro:content";
 import { file } from "astro/loaders";
-import { pathCardSchema } from "./lib/paths/schema";
 import { metricSchema } from "./lib/metrics/schema";
-import { ranchCardSchema } from "./lib/ranches/schema";
-import { investPageSchema } from "./lib/invest/schema";
 import { settingsSchema } from "./lib/settings/schema";
-import { beefPageSchema } from "./lib/beef/schema";
-import { landPageSchema } from "./lib/land/schema";
 import { pageMetaSchema } from "./lib/pageMeta/schema";
 import { notFoundContentSchema } from "./lib/notFound/schema";
 import { legalDocumentSchema } from "./lib/legal/schema";
-import { aboutPageSchema } from "./lib/about/schema";
 import { contactPageSchema } from "./lib/contact/schema";
+import { homePageSchema } from "./lib/home/schema";
+import { capitalPageSchema } from "./lib/capital/schema";
+import { marketsPageSchema } from "./lib/markets/schema";
+import { opportunitiesPageSchema } from "./lib/opportunities/schema";
+import { aboutPageSchema } from "./lib/about/schema";
+import { mediaPageSchema } from "./lib/media/schema";
+import { siteSchema } from "./lib/site/schema";
+import { formsSchema } from "./lib/forms/schema";
+import { choiceCardSchema } from "./lib/choices/schema";
+import { faqItemSchema } from "./lib/faq/schema";
+import { partnerSchema } from "./lib/partners/schema";
+import { teamMemberSchema } from "./lib/team/schema";
+import { projectSchema } from "./lib/projects/schema";
 
-const paths = defineCollection({
-  loader: file("src/content/paths/paths.json"),
-  schema: pathCardSchema,
-});
+/** One JSON file per collection: src/content/<name>/<name>.json. */
+const at = (name: string) => file(`src/content/${name}/${name}.json`);
 
-const metrics = defineCollection({
-  loader: file("src/content/metrics/metrics.json"),
-  schema: metricSchema,
-});
-
-const ranches = defineCollection({
-  loader: file("src/content/ranches/ranches.json"),
-  schema: ranchCardSchema,
-});
-
-const invest = defineCollection({
-  loader: file("src/content/invest/invest.json"),
-  schema: investPageSchema,
-});
-
-const settings = defineCollection({
-  loader: file("src/content/settings/settings.json"),
-  schema: settingsSchema,
-});
-
-const beef = defineCollection({
-  loader: file("src/content/beef/beef.json"),
-  schema: beefPageSchema,
-});
-
-const land = defineCollection({
-  loader: file("src/content/land/land.json"),
-  schema: landPageSchema,
-});
-
-const pageMeta = defineCollection({
-  loader: file("src/content/pageMeta/pageMeta.json"),
-  schema: pageMetaSchema,
-});
-
-const notFound = defineCollection({
-  loader: file("src/content/notFound/notFound.json"),
-  schema: notFoundContentSchema,
-});
-
-const legal = defineCollection({
-  loader: file("src/content/legal/legal.json"),
-  schema: legalDocumentSchema,
-});
-
-const about = defineCollection({
-  loader: file("src/content/about/about.json"),
-  schema: aboutPageSchema,
-});
-
-const contact = defineCollection({
-  loader: file("src/content/contact/contact.json"),
-  schema: contactPageSchema,
-});
-
-export const collections = { paths, metrics, ranches, invest, settings, beef, land, pageMeta, notFound, legal, about, contact };
+export const collections = {
+  // pages (specs/006-site-restructure/data-model.md §2)
+  home: defineCollection({ loader: at("home"), schema: homePageSchema }),
+  capital: defineCollection({ loader: at("capital"), schema: capitalPageSchema }),
+  markets: defineCollection({ loader: at("markets"), schema: marketsPageSchema }),
+  opportunities: defineCollection({ loader: at("opportunities"), schema: opportunitiesPageSchema }),
+  about: defineCollection({ loader: at("about"), schema: aboutPageSchema }),
+  contact: defineCollection({ loader: at("contact"), schema: contactPageSchema }),
+  media: defineCollection({ loader: at("media"), schema: mediaPageSchema }),
+  notFound: defineCollection({ loader: at("notFound"), schema: notFoundContentSchema }),
+  // shared (data-model.md §3)
+  site: defineCollection({ loader: at("site"), schema: siteSchema }),
+  forms: defineCollection({ loader: at("forms"), schema: formsSchema }),
+  choices: defineCollection({ loader: at("choices"), schema: choiceCardSchema }),
+  faq: defineCollection({ loader: at("faq"), schema: faqItemSchema }),
+  partners: defineCollection({ loader: at("partners"), schema: partnerSchema }),
+  team: defineCollection({ loader: at("team"), schema: teamMemberSchema }),
+  projects: defineCollection({ loader: at("projects"), schema: projectSchema }),
+  pageMeta: defineCollection({ loader: at("pageMeta"), schema: pageMetaSchema }),
+  settings: defineCollection({ loader: at("settings"), schema: settingsSchema }),
+  legal: defineCollection({ loader: at("legal"), schema: legalDocumentSchema }),
+  // kept unused for OQ-006-G3 (dated numbers may return)
+  metrics: defineCollection({ loader: at("metrics"), schema: metricSchema }),
+};

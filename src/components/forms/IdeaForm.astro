@@ -1,0 +1,44 @@
+---
+/**
+ * The idea box (FR-IDEA-001): one line with a visible label (the placeholder
+ * never replaces it), "Send", and the thanks in place. No name or email.
+ * Its accessible name is the line above it ("Got an idea? One line is enough.").
+ */
+import { useI18n } from "@/i18n";
+import { getForms, getFormGate } from "@/lib/forms/forms-repository";
+import { FIELDS, LIMITS } from "@/lib/forms/rules";
+import FormShell from "./FormShell.astro";
+import Field from "./Field.astro";
+
+interface Props {
+  labelledBy: string;
+}
+
+const { labelledBy } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const forms = await getForms(locale);
+const gate = await getFormGate();
+const messages = { fields: FIELDS.idea, errors: { idea: forms.errors.idea } };
+---
+
+<FormShell
+  type="idea"
+  prefix="idea"
+  gate={gate}
+  forms={forms}
+  labelledBy={labelledBy}
+  sendLabel={forms.idea.button}
+  success={forms.idea.success}
+  messages={messages}
+  page="/opportunities"
+  class="idea-form"
+>
+  <Field
+    prefix="idea"
+    name="idea"
+    label={forms.idea.label}
+    placeholder={forms.idea.placeholder}
+    required
+    maxlength={LIMITS.idea.max}
+  />
+</FormShell>

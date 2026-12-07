@@ -1,0 +1,15 @@
+---
+/** The founder's quote (FR-ABOUT-005): a figure with its attribution, in the Verbena script face. */
+interface Props {
+  text: string;
+  attribution: string;
+}
+const { text, attribution } = Astro.props;
+---
+
+<figure class="quote">
+  <blockquote class="quote__text">
+    <p>{text}</p>
+  </blockquote>
+  <figcaption class="caps quote__by">{attribution}</figcaption>
+</figure>

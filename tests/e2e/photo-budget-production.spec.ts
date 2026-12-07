@@ -27,17 +27,20 @@ const CONDITIONS = [
     budget: 450 * KB,
   },
 ];
+// specs/006-site-restructure FR-IMG6-002: every photo now goes through the
+// image pipeline, so every photo on a page is measured.
 const PAGES: Array<{ route: string; photos: string[] }> = [
-  { route: "/", photos: ["pasture-herd"] },
-  { route: "/invest", photos: ["calves-sky"] },
-  { route: "/beef", photos: ["corral-cow", "cows-bells", "cow-grazing"] },
-  { route: "/land", photos: ["cow-grazing"] },
-  { route: "/about", photos: ["cow-grazing"] },
+  { route: "/", photos: ["pasture-herd", "orbolo-gauchos", "orbolo-herd", "orbolo-palms"] },
+  { route: "/capital", photos: ["gaucho-nelore"] },
+  { route: "/markets", photos: ["cow-grazing"] },
+  { route: "/opportunities", photos: ["orbolo-palms"] },
+  { route: "/about", photos: ["shade-tree"] },
+  { route: "/media", photos: ["pasture-top"] },
 ];
 
 for (const condition of CONDITIONS) {
   for (const { route, photos } of PAGES) {
-    test(`${condition.name}: ${route} stays within ${condition.budget / KB} KB per replaced photo`, async ({
+    test(`${condition.name}: ${route} stays within ${condition.budget / KB} KB per photo`, async ({
       browser,
       baseURL,
     }) => {
@@ -99,13 +102,14 @@ for (const condition of CONDITIONS) {
       }
 
       // nothing the image pipeline serves is ever the size of a Pexels original (1–4 MB).
-      // Kept photos in /images/site/ are out of scope: FR-IMG-002 keeps them byte-identical.
+      // Logos and icons in /images/ are not photos.
       for (const [url, { size }] of responses) {
         if (new URL(url).pathname.startsWith("/images/")) continue;
         expect(size, `${url} is under 1 MB`).toBeLessThan(1024 * KB);
       }
       // a portrait phone gets the portrait frame of a hero, not a desktop-sized file
-      if (condition.viewport.width < 992 && ["/", "/invest", "/beef"].includes(route)) {
+      // (every hero photo has a portrait frame; research.md R13, _IMAGES.md)
+      if (condition.viewport.width < 992) {
         const hero = await page.locator(".phero__media img").evaluate(async (el) => {
           const bitmap = await createImageBitmap(
             await (await fetch((el as HTMLImageElement).currentSrc)).blob(),

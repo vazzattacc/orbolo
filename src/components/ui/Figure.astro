@@ -1,0 +1,19 @@
+---
+/**
+ * An informative photo inside a text section (story, proof, chapters). The
+ * alt text comes from content; the photo is lazy like every non-hero photo.
+ */
+import type { PhotoRef } from "@/lib/shared/schemas";
+import Photo from "./Photo.astro";
+
+interface Props {
+  photo: PhotoRef;
+  class?: string;
+}
+
+const { photo, class: className } = Astro.props;
+---
+
+<figure class:list={["figure", className]} data-reveal>
+  <Photo photo={photo} kind="figure" class="figure__photo" />
+</figure>

@@ -1,0 +1,22 @@
+---
+/**
+ * A heading and one paragraph (Capital's promise and "Why now"): the heading
+ * held on the left, the paragraph on the right.
+ */
+import Edit from "@/components/ui/Edit.astro";
+
+interface Props {
+  id: string;
+  heading: string;
+  body: string;
+  tone?: "paper" | "lime";
+}
+const { id, heading, body, tone = "paper" } = Astro.props;
+---
+
+<Edit aria-labelledby={`${id}-heading`} data-section={id}>
+  <h2 slot="head" id={`${id}-heading`} class:list={["h2", `t-${tone}`]} data-split>
+    {heading}
+  </h2>
+  <p class="lede">{body}</p>
+</Edit>

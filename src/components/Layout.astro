@@ -2,39 +2,42 @@
 import { ClientRouter } from "astro:transitions";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
+import CallPanel from "./forms/CallPanel.astro";
 import { getPageMeta } from "@/lib/pageMeta/page-meta-repository";
 import { getSocialPreviewDefaults } from "@/lib/settings/settings-repository";
+import { getPublishedLocales } from "@/lib/site/published-locales";
+import { getSite } from "@/lib/site/site-repository";
 import "../styles/global.css";
-import { isLocalizedRoute, localizePath, stripLocale, useI18n } from "@/i18n";
+import { localizePath, stripLocale, useI18n } from "@/i18n";
 
 interface Props {
-  title: string;
   /**
-   * Overrides the automatic pageMeta lookup (keyed by route) — used only by
-   * the 404 page, which is deliberately not a pageMeta entry (spec 003 R8).
-   * Every other page leaves this unset and gets its description/indexable
-   * state from pageMeta automatically, keyed off Astro.url.pathname.
+   * Overrides the page's pageMeta entry, which is otherwise looked up by
+   * route. The 404 page passes its own entry's id (its URL is any unknown
+   * path); Privacy and Terms pass their own title.
    */
+  metaRoute?: string;
+  title?: string;
   noindex?: boolean;
 }
 
-const { title, noindex = false } = Astro.props;
-// Astro's directory-style static build means Astro.url.pathname is
-// "/invest/" (trailing slash) at render time, but pageMeta.json's routes
-// are written without one ("/invest") to match how every <a href> in Nav/
-// CrossLink/etc. is already written site-wide — normalize here rather
-// than storing two different conventions.
+const { metaRoute, title: titleOverride, noindex = false } = Astro.props;
+// Astro's directory-style static build gives "/capital/" at render time,
+// while pageMeta routes and every href are written without the slash.
 const route = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
-const pageMeta = await getPageMeta(route);
+const pageMeta = await getPageMeta(metaRoute ?? route);
 const social = await getSocialPreviewDefaults();
+const title = titleOverride ?? pageMeta?.title ?? social.siteName;
 
 const canonicalUrl = new URL(route, Astro.site).href;
 const ogImageUrl = new URL(social.socialImagePath, Astro.site).href;
 const isNoindex = noindex || (pageMeta ? !pageMeta.indexable : false);
 
-// English and Spanish versions of the same page, for hreflang alternates.
-const { locale, t } = useI18n(Astro.url);
+// hreflang alternates only when the page exists in both languages (FR-SEO6-002)
+const { locale } = useI18n(Astro.url);
+const site = await getSite(locale);
 const baseRoute = stripLocale(Astro.url.pathname);
+const bilingual = (await getPublishedLocales(baseRoute)).length > 1;
 const alternates = {
   en: new URL(localizePath(baseRoute, "en"), Astro.site).href,
   es: new URL(localizePath(baseRoute, "es"), Astro.site).href,
@@ -51,7 +54,7 @@ const alternates = {
     {isNoindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     {
-      !isNoindex && isLocalizedRoute(baseRoute) && (
+      !isNoindex && bilingual && (
         <>
           <link rel="alternate" hreflang="en" href={alternates.en} />
           <link rel="alternate" hreflang="es" href={alternates.es} />
@@ -96,17 +99,22 @@ const alternates = {
          local/preview hosts to stay silent. -->
     <script defer data-domain="orbolo.com" src="https://plausible.io/js/script.js"></script>
 
+    <slot name="head" />
     <ClientRouter />
     <script src="../scripts/motion.ts"></script>
+    <script src="../scripts/panels.ts"></script>
+    <script src="../scripts/forms.ts"></script>
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-orbolo-lime focus:px-4 focus:py-2 focus:text-orbolo-forest">
-      {t.skipToContent}
+      {site.skipToContent}
     </a>
     <Nav />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    {/* FR-CON-007/008: the panel on every page but /contact, where the form is the page */}
+    {route !== "/contact" && <CallPanel />}
   </body>
 </html>

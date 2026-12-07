@@ -9,7 +9,16 @@ test.use({ reducedMotion: "reduce", forcedColors: "active" });
 
 const TEXT_BLOCKS = ".phero__title, .phero__side, .band__head, .band__foot";
 
-for (const route of ["/", "/beef", "/about", "/contact"]) {
+for (const route of [
+  "/",
+  "/capital",
+  "/markets",
+  "/opportunities",
+  "/about",
+  "/media",
+  "/contact",
+  "/404",
+]) {
   test(`${route}: text over photos sits on a system colour in Forced Colors Mode`, async ({
     page,
   }) => {

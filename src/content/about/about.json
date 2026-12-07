@@ -2,245 +2,132 @@
   {
     "id": "about",
     "hero": {
-      "lede": "Orbolo connects people who want to own cattle, buy beef or put land to work with the ranches of Paraguay’s Gran Chaco. We trade the beef. Our Paraguayan companies raise the cattle."
+      "headline": "A family story that came back to the Chaco.",
+      "subline": "We build and run regenerative value chains for food and fibre, starting with cattle. This is how it began, and where it’s going.",
+      "photo": {
+        "name": "shade-tree",
+        "alt": "",
+        "focus": "50% 60%"
+      }
     },
-    "story": {
-      "heading": "Our story",
-      "paragraphs": [
-        "Florian Senger-Weiss, Orbolo’s founder, has worked in Paraguay since 2022. His family lives there, which is why the map was on the table in the first place.",
-        "Before that, he helped farmers in Austria, Germany and Spain move to farming that holds up through hard years.",
-        "In the Chaco he found grass, cattle, cowboys and room to grow. What was missing was a simple way for people from outside to take part."
-      ]
+    "ch1": {
+      "heading": "Chapter 1 – How it began",
+      "body": "Orbolo started small, in Europe, with a simple idea: people want to know where their food comes from, and want their money to do something good. The question was where to prove it. The answer was a place with grass, space and a long cattle tradition. Paraguay.",
+      "photo": {
+        "name": "grazing-bright",
+        "alt": "Brown and white cows grazing on green pasture."
+      }
     },
-    "oldIdea": {
-      "heading": "An old idea, rebuilt",
-      "paragraphs": [
-        "Paraguayan ranchers have long worked this way: one party owns the cattle, another owns the land and does the work, and the gain is shared. They call it capitalización de ganado.",
-        "Remote Rancher keeps that idea and adds what an owner far away needs: ear tags, digital tracking, a report after every muster, and one written Code for every herd."
-      ]
+    "ch2": {
+      "heading": "Chapter 2 – The founder",
+      "body": "Florian Senger-Weiss is Austrian, but Paraguay runs in the family. In 1889, his great-granduncle Carlos Pfannl left Vienna for Paraguay and became one of the pioneers of modern cattle ranching here. He founded a land company and a cattle company, and today a town, a cooperative and an agricultural school still carry his name. More than a century later, Florian splits his time between both countries: conferences and buyers in Europe, then back to the ranch, boots in the dust.",
+      "photo": {
+        "name": "florian",
+        "alt": "Florian Senger-Weiss, founder of Orbolo."
+      },
+      "quote": {
+        "text": "“Every generation farmed with what it knew. We want to farm with what we know now, and leave the land better for the next one.”",
+        "attribution": "– Florian Senger-Weiss"
+      }
     },
-    "howTheGroupWorks": {
-      "heading": "How the group works",
-      "roles": [
+    "ch3": {
+      "heading": "Chapter 3 – The Chaco, split in two",
+      "body": "The Gran Chaco is South America’s second-largest forest, hot, dry and astonishingly alive. Jaguars, giant anteaters, the tapir our showroom is named after. For a century it has also been a frontier. The Mennonite settlers who arrived here did an amazing job: they built roads, dairies and cooperatives where there was almost nothing. That chapter fed a country. The next one has a different question to answer: how do we keep producing without losing the forest?",
+      "photo": {
+        "name": "calves-sky",
+        "alt": "Calves in a pasture edged by trees."
+      },
+      "amazon": "More and more evidence suggests the Chaco’s rain depends on the Amazon, and that what happens to one forest shapes the other. That’s why we look at both."
+    },
+    "ch4": {
+      "heading": "Chapter 4 – What we’re building now",
+      "body": "Our first round of Remote Ranchers has completed its first full cycle. Not without complications, but successfully. Round two is open. Around it, a network is growing: estancias we manage, producers who meet our standards, buyers who want to know where their beef comes from. Every animal is traceable. And at El Tapir, our showroom and testing ground, we try every idea before we roll it out, always improving.",
+      "photo": {
+        "name": "orbolo-gauchos",
+        "alt": "Two riders on horseback beside a herd of cattle."
+      }
+    },
+    "pillars": {
+      "heading": "How it fits together",
+      "intro": "Four parts, one cycle. Capital buys the herds and estancias. Our ranch team makes them thrive. Markets sell what they produce, and the returns flow back. Education, coming soon, sits at the heart.",
+      "parts": [
         {
-          "label": "Orbolo",
-          "body": "Connects, markets and trades the beef. Orbolo never takes your money."
+          "label": "Capital",
+          "href": "/capital"
         },
         {
-          "label": "Our Paraguayan companies",
-          "body": "Raise the cattle and run the ranches. They’re who you sign with and pay."
+          "label": "Production",
+          "href": "/capital#prefer-land"
         },
         {
-          "label": "The trading desk",
-          "body": "Buys every herd at market prices, so each one has a buyer before it’s bought."
+          "label": "Markets",
+          "href": "/markets"
         },
         {
-          "label": "Ganadería a Pasto",
-          "body": "Our technical arm. People in the field, helping ranches move to cattle raised on grass."
+          "label": "Education",
+          "href": "/opportunities#project-education"
         }
       ]
     },
     "principles": {
-      "heading": "What we hold ourselves to",
+      "heading": "How we work",
+      "body": "Cattle on grass, under native trees. No growth hormones, no GMOs, no synthetic pesticides or synthetic fertiliser. Forest stays standing, and where we can, it comes back. Animals are treated well, people are paid fairly, and everything we can measure, we share."
+    },
+    "team": {
+      "heading": "Team",
+      "intro": "The people on the ground, and the people who keep the ground connected to the world."
+    },
+    "partners": {
+      "heading": "Who we work with",
+      "body": "Orbolo is a member of the Roundtable for Sustainable Beef Paraguay. Our ranch management runs through Ganadería a Pasto (GAPP), part of the Orbolo group, which takes part in CREA, a regional network of producers who share what works. We also work with non-profits on purpose: they keep us honest, and they push us further. More partnerships are in the pipeline."
+    },
+    "glossary": {
+      "heading": "Words we use",
       "items": [
         {
-          "label": "Animals",
-          "body": "Free from hunger, thirst, pain and fear, with shade, water and room to live as a herd."
+          "term": "Sustainability",
+          "definition": "A forester’s word, first used by Hans Carl von Carlowitz in 1713: never take more than grows back."
         },
         {
-          "label": "People",
-          "body": "Fair wages, safe work and training. Local people are hired first."
+          "term": "Regenerative",
+          "definition": "Farming that leaves soil, water and wildlife better than before. Not a judgement on earlier generations, who farmed with what they knew."
         },
         {
-          "label": "Land",
-          "body": "No GMOs, no synthetic pesticides or fertiliser. Trees stay standing and cattle graze under them."
+          "term": "Holistic grazing",
+          "definition": "Moving cattle in a planned way so grass can rest and recover, building on the work of Allan Savory and André Voisin."
         },
         {
-          "label": "Neighbours",
-          "body": "Local and indigenous communities are asked first, and listened to."
-        }
-      ]
-    },
-    "whyParaguay": {
-      "heading": "Why Paraguay",
-      "body": "Cattle are its culture. Paraguay has raised beef for more than 400 years and sells it to over 40 countries. The vets, the auction houses and the cowboys are already here, and almost all of its electricity comes from water."
-    },
-    "whereWeAre": {
-      "heading": "Where we are",
-      "animalCountMetricKey": "animalCount",
-      "gappHectaresMetricKey": "gappHectares",
-      "building": [
-        "A 300,000-head producer alliance, raised under one Code",
-        "Full traceability, from ear tag to box"
-      ],
-      "notYet": [
-        "A closed Remote Rancher cycle to show you",
-        "Beef sold with its full animal history"
-      ]
-    },
-    "faq": {
-      "heading": "Questions about us",
-      "items": [
-        {
-          "question": "Who is Orbolo?",
-          "answer": "An Austrian company that connects, markets and trades beef for a group of ranches in Paraguay."
+          "term": "Silvopasture",
+          "definition": "Cattle grazing under native trees, which give shade, shelter and habitat."
         },
         {
-          "question": "Does Orbolo take my money?",
-          "answer": "No. If you own a herd, you sign with and pay our Paraguayan operating company. Orbolo facilitates."
+          "term": "Traceability",
+          "definition": "Knowing where each animal was born, raised and sold."
         },
         {
-          "question": "Who looks after the cattle?",
-          "answer": "Cowboys on horseback, employed by our Paraguayan companies. They know every animal by its tag."
-        },
-        {
-          "question": "Why the Gran Chaco?",
-          "answer": "It’s South America’s second-largest wilderness after the Amazon, and forest is cleared there every year. Cattle that live under the trees give landowners a reason to keep them."
-        },
-        {
-          "question": "What don’t you do yet?",
-          "answer": "We haven’t closed a full Remote Rancher cycle, and today’s beef doesn’t carry a full animal history. We say so on every page."
-        },
-        {
-          "question": "Can I meet you?",
-          "answer": "Yes. Come to El Tapir, our own farm in the Chaco, by appointment."
+          "term": "Deforestation and reforestation",
+          "definition": "Losing forest, and bringing it back. We stand against the first and work towards the second."
         }
       ]
     },
     "closing": {
-      "heading": "Come and see the cattle.",
-      "body": "El Tapir is open to visitors by appointment. Bring questions; we’ll bring the tereré.",
-      "ctas": [
+      "line": "The best way to know us is to meet us. Let’s talk first, then come and see it for yourself.",
+      "cta": {
+        "kind": "call",
+        "label": "Request a call"
+      },
+      "photos": [
         {
-          "label": "Contact us",
-          "href": "/contact"
+          "name": "nelore-herd",
+          "alt": ""
         },
         {
-          "label": "Visit El Tapir",
-          "href": "/land"
-        }
-      ]
-    }
-  },
-  {
-    "id": "about-es",
-    "hero": {
-      "lede": "Orbolo conecta a quienes quieren ser dueños de ganado, comprar carne o poner su tierra a trabajar con las estancias del Gran Chaco paraguayo. Nosotros comercializamos la carne. Nuestras empresas paraguayas crían el ganado."
-    },
-    "story": {
-      "heading": "Nuestra historia",
-      "paragraphs": [
-        "Florian Senger-Weiss, fundador de Orbolo, trabaja en Paraguay desde 2022. Su familia vive allí, y por eso el mapa estaba sobre la mesa desde el principio.",
-        "Antes ayudó a productores en Austria, Alemania y España a pasar a una forma de producir que aguanta los años difíciles.",
-        "En el Chaco encontró pasto, ganado, vaqueros y espacio para crecer. Lo que faltaba era una forma simple de que gente de afuera pudiera participar."
-      ]
-    },
-    "oldIdea": {
-      "heading": "Una idea antigua, renovada",
-      "paragraphs": [
-        "Los ganaderos paraguayos trabajan así desde hace mucho: uno pone el ganado, otro pone la tierra y el trabajo, y la ganancia se reparte. Se llama capitalización de ganado.",
-        "Remote Rancher conserva esa idea y suma lo que necesita un dueño a distancia: caravanas, seguimiento digital, un informe después de cada rodeo y un Código escrito para todos los rodeos."
-      ]
-    },
-    "howTheGroupWorks": {
-      "heading": "Cómo funciona el grupo",
-      "roles": [
-        {
-          "label": "Orbolo",
-          "body": "Conecta, comercializa y vende la carne. Orbolo nunca recibe tu dinero."
+          "name": "orbolo-walk",
+          "alt": ""
         },
         {
-          "label": "Nuestras empresas paraguayas",
-          "body": "Crían el ganado y manejan las estancias. Con ellas firmas y a ellas les pagas."
-        },
-        {
-          "label": "La mesa comercial",
-          "body": "Compra cada rodeo a precios de mercado, así cada uno tiene comprador antes de ser comprado."
-        },
-        {
-          "label": "Ganadería a Pasto",
-          "body": "Nuestro brazo técnico. Gente en el campo, ayudando a las estancias a pasar a ganado criado a pasto."
-        }
-      ]
-    },
-    "principles": {
-      "heading": "A qué nos comprometemos",
-      "items": [
-        {
-          "label": "Animales",
-          "body": "Libres de hambre, sed, dolor y miedo, con sombra, agua y espacio para vivir en manada."
-        },
-        {
-          "label": "Personas",
-          "body": "Salarios justos, trabajo seguro y capacitación. Primero se contrata a gente local."
-        },
-        {
-          "label": "Tierra",
-          "body": "Sin transgénicos, sin pesticidas ni fertilizantes sintéticos. Los árboles quedan en pie y el ganado pasta bajo ellos."
-        },
-        {
-          "label": "Vecinos",
-          "body": "A las comunidades locales e indígenas se les consulta primero, y se las escucha."
-        }
-      ]
-    },
-    "whyParaguay": {
-      "heading": "Por qué Paraguay",
-      "body": "El ganado es parte de su cultura. Paraguay cría carne desde hace más de 400 años y la vende a más de 40 países. Los veterinarios, las ferias y los vaqueros ya están aquí, y casi toda su electricidad viene del agua."
-    },
-    "whereWeAre": {
-      "heading": "Dónde estamos",
-      "animalCountMetricKey": "animalCount",
-      "gappHectaresMetricKey": "gappHectares",
-      "building": [
-        "Una alianza de productores de 300.000 cabezas, criadas bajo un mismo Código",
-        "Trazabilidad completa, de la caravana a la caja"
-      ],
-      "notYet": [
-        "Un ciclo Remote Rancher cerrado para mostrarte",
-        "Carne vendida con el historial completo del animal"
-      ]
-    },
-    "faq": {
-      "heading": "Preguntas sobre nosotros",
-      "items": [
-        {
-          "question": "¿Quién es Orbolo?",
-          "answer": "Una empresa austríaca que conecta, comercializa y vende carne para un grupo de estancias en Paraguay."
-        },
-        {
-          "question": "¿Orbolo recibe mi dinero?",
-          "answer": "No. Si eres dueño de un rodeo, firmas con nuestra empresa operadora paraguaya y le pagas a ella. Orbolo facilita."
-        },
-        {
-          "question": "¿Quién cuida el ganado?",
-          "answer": "Vaqueros a caballo, empleados por nuestras empresas paraguayas. Conocen a cada animal por su caravana."
-        },
-        {
-          "question": "¿Por qué el Gran Chaco?",
-          "answer": "Es la segunda región silvestre más grande de Sudamérica después del Amazonas, y cada año se desmonta bosque allí. El ganado que vive bajo los árboles les da a los dueños de la tierra una razón para conservarlos."
-        },
-        {
-          "question": "¿Qué no hacen todavía?",
-          "answer": "Todavía no cerramos un ciclo Remote Rancher completo, y la carne de hoy no tiene el historial completo del animal. Lo decimos en cada página."
-        },
-        {
-          "question": "¿Puedo conocerlos?",
-          "answer": "Sí. Ven a El Tapir, nuestra propia estancia en el Chaco, con cita previa."
-        }
-      ]
-    },
-    "closing": {
-      "heading": "Ven a ver el ganado.",
-      "body": "El Tapir recibe visitas con cita previa. Trae tus preguntas; nosotros ponemos el tereré.",
-      "ctas": [
-        {
-          "label": "Contáctanos",
-          "href": "/contact"
-        },
-        {
-          "label": "Visitar El Tapir",
-          "href": "/land"
+          "name": "orbolo-cattle-shade",
+          "alt": ""
         }
       ]
     }

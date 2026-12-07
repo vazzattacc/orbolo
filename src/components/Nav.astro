@@ -1,81 +1,75 @@
 ---
 /**
- * Persistent top navigation bar (FR-GEN-009). The link set is a fixed,
- * code-level list, not content (spec 002 R3) — it only grows when a new
- * page actually ships, which is a code change regardless. Contact is
- * included now even though its real destination is still pending
- * (OQ-015) — it points at the stub page in src/pages/contact.astro.
+ * Persistent top navigation (FR-NAV6-001…004). The link list is code-level
+ * (spec 002 R3): it only changes when a page ships. Labels come from the
+ * `site` collection. Every link stays visible at every width, with no
+ * hamburger (CLAUDE.md anti-pattern); motion.ts only adds the scrolled
+ * backdrop and steps the bar out of the way while reading downward.
  *
- * Layout follows the preview site's bar (links left, wordmark centre,
- * Contact right, fixed over the hero), but without its hamburger: every
- * link stays permanently visible and keyboard-reachable, with no JS-driven
- * open/close state to get wrong. motion.ts only adds the scrolled backdrop
- * and steps the bar out of the way while reading downward.
+ * "Request a call" is a real link to /contact; src/scripts/panels.ts turns
+ * it into the panel opener. The language switch appears only on pages that
+ * exist in another language (FR-NAV6-002).
  */
-import { LOCALES, isLocalizedRoute, localizePath, stripLocale, useI18n } from "@/i18n";
-import { ui } from "@/i18n/ui";
+import { LOCALES, localizePath, stripLocale, useI18n } from "@/i18n";
+import { getPublishedLocales } from "@/lib/site/published-locales";
+import { getSite } from "@/lib/site/site-repository";
 
-const { locale, t, path } = useI18n(Astro.url);
-const NAV_LINKS = [
-  { label: t.nav.home, href: path("/") },
-  { label: t.nav.remoteRancher, href: path("/invest") },
-  { label: t.nav.beef, href: path("/beef") },
-  { label: t.nav.land, href: path("/land") },
+const { locale, path } = useI18n(Astro.url);
+const site = await getSite(locale);
+const { links } = site.nav;
+
+const START = [
+  { label: links.capital, href: path("/capital") },
+  { label: links.markets, href: path("/markets") },
+  { label: links.opportunities, href: path("/opportunities") },
 ];
-const ABOUT = { label: t.nav.about, href: path("/about") };
-const CONTACT = { label: t.nav.contact, href: path("/contact") };
-// the language switch points at this same page in the other language, or
-// at the home page for English-only pages (Privacy, Terms, 404). Each link's
-// accessible name starts with its visible text ("EN – English"), so the
-// visible label is part of the name (WCAG 2.5.3 Label in Name).
-const baseRoute = stripLocale(Astro.url.pathname);
-const switchRoute = isLocalizedRoute(baseRoute) ? baseRoute : "/";
+const ABOUT = { label: links.about, href: path("/about") };
 
-// Astro.url.pathname is "/invest/" (trailing slash) at render time for a
-// directory-style static build, but every href above is written without
-// one — normalize so aria-current actually matches (previously silently
-// never did, except on "/").
+const baseRoute = stripLocale(Astro.url.pathname);
+const otherLocales = (await getPublishedLocales(baseRoute)).filter((l) => l !== locale);
+
+// "/capital/" at render time in a static build; hrefs have no trailing slash
 const currentPath = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
+const current = (href: string) => (currentPath === href ? "page" : undefined);
 ---
 
-<nav aria-label={t.nav.label} class="nav" data-nav>
+<nav aria-label={site.nav.label} class="nav" data-nav>
   <div class="nav__group">
-    {
-      NAV_LINKS.map((link) => (
-        <a href={link.href} class="caps ulink" aria-current={currentPath === link.href ? "page" : undefined}>
-          {link.label}
-        </a>
-      ))
-    }
+    {START.map((link) => (
+      <a href={link.href} class="caps ulink" aria-current={current(link.href)}>
+        {link.label}
+      </a>
+    ))}
   </div>
-  <a class="nav__logo" href={path("/")} aria-label={t.nav.logo}>
+  <a class="nav__logo" href={path("/")} aria-label={site.nav.logo}>
     <img src="/images/brand/logo-paper.svg" alt="" width="470" height="219" />
   </a>
   <div class="nav__group nav__group--end">
-    <a href={ABOUT.href} class="caps ulink" aria-current={currentPath === ABOUT.href ? "page" : undefined}>
+    <a href={ABOUT.href} class="caps ulink" aria-current={current(ABOUT.href)}>
       {ABOUT.label}
     </a>
-    <a href={CONTACT.href} class="caps ulink" aria-current={currentPath === CONTACT.href ? "page" : undefined}>
-      {CONTACT.label}
+    <a
+      href={path("/contact")}
+      class="caps nav__call"
+      data-panel-open="call"
+      aria-current={current(path("/contact"))}
+    >
+      {site.nav.callButton}
     </a>
-    <span class="nav__lang caps" role="group" aria-label={t.nav.language}>
-      {
-        LOCALES.map((l, i) => (
-          <>
-            {i > 0 && <span aria-hidden="true">/</span>}
-            <a
-              href={localizePath(switchRoute, l)}
-              hreflang={l}
-              lang={l}
-              class="ulink"
-              aria-label={`${l.toUpperCase()} – ${ui[l].langName}`}
-              aria-current={l === locale ? "true" : undefined}
-            >
-              {l.toUpperCase()}
-            </a>
-          </>
-        ))
-      }
-    </span>
+    {otherLocales.length > 0 && (
+      <span class="nav__lang caps" role="group" aria-label={site.nav.language}>
+        {LOCALES.filter((l) => l !== locale).map((l) => (
+          <a
+            href={localizePath(baseRoute, l)}
+            hreflang={l}
+            lang={l}
+            class="ulink"
+            aria-label={`${l.toUpperCase()} – ${site.languageNames[l]}`}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </span>
+    )}
   </div>
 </nav>

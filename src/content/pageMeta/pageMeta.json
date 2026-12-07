@@ -2,97 +2,70 @@
   {
     "id": "home",
     "route": "/",
-    "description": "Orbolo connects herd owners, ranches and beef buyers in Paraguay’s Gran Chaco. Own cattle on a working ranch, or buy grass-fed beef raised under the Orbolo Code.",
+    "title": "Orbolo – Where Capital Meets Regenerative Farming",
+    "description": "Invest in real, regenerative assets, source food and fibre, or back a new project. Orbolo is the operator on the ground, starting in Paraguay.",
     "indexable": true
   },
   {
-    "id": "invest",
-    "route": "/invest",
-    "description": "Remote Rancher: your own herd on a working ranch in the Paraguayan Chaco, raised under the Orbolo Code. A ranch is released at 60% committed; nothing is paid before.",
+    "id": "capital",
+    "route": "/capital",
+    "title": "Own a Herd of Cattle in Paraguay · Orbolo",
+    "description": "Own real cattle on a working ranch, raised on grass under native trees. We do the work, you share the upside. Estancia management too.",
     "indexable": true
   },
   {
-    "id": "beef",
-    "route": "/beef",
-    "description": "Grass-fed beef from Paraguay at conventional prices. We trade it today and are aligning a 300,000-head producer alliance behind it. Trade now for first pick.",
+    "id": "markets",
+    "route": "/markets",
+    "title": "Beef, Tallow and Leather from Paraguay · Orbolo",
+    "description": "Grass-fed beef, tallow, leather and more from Paraguayan producers who meet our standards, sourced to your specification. B2B, container-sized orders.",
     "indexable": true
   },
   {
-    "id": "land",
-    "route": "/land",
-    "description": "El Tapir is Orbolo’s own farm in Paraguay’s Gran Chaco, open to visitors by appointment. See how Ganadería a Pasto grows supply, and bring your land into the system.",
+    "id": "opportunities",
+    "route": "/opportunities",
+    "title": "What’s Next at Orbolo – Projects and Gatherings",
+    "description": "Back new projects, from beekeeping and buffalo to native forest, and join our 2027 gatherings in Austria and Paraguay.",
     "indexable": true
   },
   {
     "id": "about",
     "route": "/about",
-    "description": "Who is behind Orbolo: an Austrian company that trades beef, Paraguayan companies that raise the cattle, and an old ranching idea rebuilt as Remote Rancher.",
+    "title": "About Orbolo – The Operator on the Ground in Paraguay",
+    "description": "How an Austrian family’s cattle history led back to Paraguay’s Gran Chaco, and what Orbolo is building there with farmers, buyers and partners.",
     "indexable": true
   },
   {
     "id": "contact",
     "route": "/contact",
-    "description": "Talk to Orbolo about owning a herd as a Remote Rancher, buying grass-fed Paraguayan beef, or bringing your land into a managed grazing partnership.",
+    "title": "Request a Call · Orbolo",
+    "description": "Tell us when suits you, and we’ll set up a call by video, phone or WhatsApp.",
     "indexable": true
   },
   {
-    "id": "homeEs",
-    "route": "/es",
-    "description": "Orbolo conecta a dueños de rodeos, estancias y compradores de carne en el Gran Chaco paraguayo. Sé dueño de ganado o compra carne a pasto bajo el Código Orbolo.",
-    "indexable": true
-  },
-  {
-    "id": "investEs",
-    "route": "/es/invest",
-    "description": "Remote Rancher: tu propio rodeo en una estancia del Chaco paraguayo, criado bajo el Código Orbolo. Una estancia se libera al 60% comprometido; nada se paga antes.",
-    "indexable": true
-  },
-  {
-    "id": "beefEs",
-    "route": "/es/beef",
-    "description": "Carne a pasto de Paraguay a precios convencionales. Hoy la comercializamos y alineamos una alianza de 300.000 cabezas. Comercia ahora y ten primera elección.",
-    "indexable": true
-  },
-  {
-    "id": "landEs",
-    "route": "/es/land",
-    "description": "El Tapir es la estancia propia de Orbolo en el Gran Chaco, abierta a visitas con cita previa. Conoce Ganadería a Pasto y suma tu tierra al sistema.",
-    "indexable": true
-  },
-  {
-    "id": "aboutEs",
-    "route": "/es/about",
-    "description": "Quién está detrás de Orbolo: una empresa austríaca que comercializa carne, empresas paraguayas que crían el ganado y una vieja idea ganadera renovada como Remote Rancher.",
-    "indexable": true
-  },
-  {
-    "id": "contactEs",
-    "route": "/es/contact",
-    "description": "Habla con Orbolo para ser dueño de un rodeo como Remote Rancher, comprar carne paraguaya a pasto o sumar tu tierra a una alianza de pastoreo manejado.",
+    "id": "media",
+    "route": "/media",
+    "title": "Media Kit · Orbolo",
+    "description": "Logos, photos, a short introduction and the founder’s bio, ready for the press.",
     "indexable": true
   },
   {
     "id": "contactThanks",
     "route": "/contact/thanks",
+    "title": "Thank You · Orbolo",
     "description": "Confirmation that your message to Orbolo has arrived and that the team will reply by email.",
-    "indexable": false
-  },
-  {
-    "id": "contactThanksEs",
-    "route": "/es/contact/thanks",
-    "description": "Confirmación de que tu mensaje a Orbolo llegó y de que el equipo te responderá por correo electrónico.",
     "indexable": false
   },
   {
     "id": "contactError",
     "route": "/contact/error",
+    "title": "Not Sent · Orbolo",
     "description": "Your message to Orbolo did not go through. Write to the team by email or go back to the contact page.",
     "indexable": false
   },
   {
-    "id": "contactErrorEs",
-    "route": "/es/contact/error",
-    "description": "Tu mensaje a Orbolo no se envió. Escribe al equipo por correo electrónico o vuelve a la página de contacto.",
+    "id": "notFound",
+    "route": "/404",
+    "title": "Page Not Found · Orbolo",
     "indexable": false
   }
 ]

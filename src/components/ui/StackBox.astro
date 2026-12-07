@@ -1,0 +1,22 @@
+---
+/**
+ * The "stacked box" of the deck (Capital's offer, Opportunities' early
+ * supporters): a hairline box with a list and a closing line beneath it.
+ */
+interface Props {
+  items: string[];
+  closing: string;
+  class?: string;
+}
+
+const { items, closing, class: className } = Astro.props;
+---
+
+<div class:list={["stack", className]} data-reveal>
+  <ul class="stack__list" role="list">
+    {items.map((item) => (
+      <li class="stack__item">{item}</li>
+    ))}
+  </ul>
+  <p class="stack__closing">{closing}</p>
+</div>

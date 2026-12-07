@@ -1,48 +1,89 @@
 import { expect, test } from "@playwright/test";
 
-// SC-007: from any of the four pages, every other page + Contact reachable in one click.
+// specs/006-site-restructure FR-NAV6-001…004, US2 AS1.
+const PAGES = ["/", "/capital", "/markets", "/opportunities", "/about", "/media", "/contact"];
+const LINKS = [
+  ["Capital", "/capital"],
+  ["Markets", "/markets"],
+  ["Opportunities", "/opportunities"],
+  ["About us", "/about"],
+] as const;
 
-const PAGES = [
-  { path: "/", label: "Home" },
-  { path: "/invest", label: "Remote Rancher" },
-  { path: "/beef", label: "Beef & Co" },
-  { path: "/land", label: "Education" },
-  { path: "/about", label: "About Us" },
-];
-
-for (const { path, label } of PAGES) {
-  test(`nav bar on ${label} reaches every other page and Contact`, async ({ page }) => {
+for (const path of PAGES) {
+  test(`${path}: the menu shows exactly Capital, Markets, Opportunities, About us and Request a call`, async ({
+    page,
+  }) => {
     await page.goto(path);
     const nav = page.getByRole("navigation", { name: "Primary" });
-
-    for (const target of [...PAGES.map((p) => p.label), "Contact"]) {
-      await expect(nav.getByRole("link", { name: target, exact: true })).toBeVisible();
+    const names = await nav
+      .getByRole("link")
+      .evaluateAll((links) =>
+        links.map((a) => a.getAttribute("aria-label") ?? a.textContent?.trim()),
+      );
+    expect(names).toEqual([
+      "Capital",
+      "Markets",
+      "Opportunities",
+      "Orbolo home",
+      "About us",
+      "Request a call",
+    ]);
+    for (const [name, href] of LINKS) {
+      await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     }
+    // no Home text link, and no language switch while no page exists in Spanish
+    await expect(nav.getByRole("link", { name: "Home", exact: true })).toHaveCount(0);
+    await expect(nav.getByRole("group", { name: "Language" })).toHaveCount(0);
   });
 }
 
-// Until specs/005-contact-form this was a stub. Under `astro dev` the page
-// now shows the form in preview mode; the production build keeps the stub
-// until the publishing gate opens (contact-gate-production.spec.ts).
-test("/contact renders as the Contact page, not a 404", async ({ page }) => {
-  const response = await page.goto("/contact");
-  expect(response?.status()).toBeLessThan(400);
-  await expect(page.getByRole("heading", { name: "Contact" })).toBeVisible();
+test("the logo links Home and the current page is marked", async ({ page }) => {
+  await page.goto("/markets");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await expect(nav.getByRole("link", { name: "Orbolo home" })).toHaveAttribute("href", "/");
+  await expect(nav.getByRole("link", { name: "Markets", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(nav.getByRole("link", { name: "Capital", exact: true })).not.toHaveAttribute(
+    "aria-current",
+  );
 });
 
-test("nav links actually navigate to their target page", async ({ page }) => {
+test("Request a call is a real link to /contact that the panel script can take over", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const call = page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Request a call" });
+  await expect(call).toHaveAttribute("href", "/contact");
+  await expect(call).toHaveAttribute("data-panel-open", "call");
+});
+
+test("menu links navigate to their pages", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary" });
-
-  await nav.getByRole("link", { name: "Remote Rancher", exact: true }).click();
-  await expect(page).toHaveURL(/\/invest\/?$/);
-
-  await nav.getByRole("link", { name: "Beef & Co", exact: true }).click();
-  await expect(page).toHaveURL(/\/beef\/?$/);
-
-  await nav.getByRole("link", { name: "Education", exact: true }).click();
-  await expect(page).toHaveURL(/\/land\/?$/);
-
-  await nav.getByRole("link", { name: "Contact", exact: true }).click();
-  await expect(page).toHaveURL(/\/contact\/?$/);
+  for (const [name, href] of LINKS) {
+    await nav.getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${href}/?$`));
+  }
 });
+
+for (const width of [360, 390, 768, 1024, 1440]) {
+  test(`every menu link is visible and at least 44px tall at ${width}px (no hamburger)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const links = page.getByRole("navigation", { name: "Primary" }).getByRole("link");
+    await expect(links).toHaveCount(6);
+    for (const link of await links.all()) {
+      await expect(link).toBeVisible();
+      const box = await link.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(43);
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    }
+  });
+}

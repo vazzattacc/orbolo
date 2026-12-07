@@ -1,0 +1,38 @@
+---
+/**
+ * "Who we work with" (FR-ABOUT-001): the paragraph and, once logo files are
+ * supplied, a row of logos. No logo exists yet, so only the paragraph shows
+ * (FR-GEN6-005); the names are already in it.
+ */
+import Edit from "@/components/ui/Edit.astro";
+import { useI18n } from "@/i18n";
+import { getPartners } from "@/lib/partners/partners-repository";
+import type { AboutPage } from "@/lib/about/schema";
+
+interface Props {
+  partners: AboutPage["partners"];
+}
+const { partners } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const logos = (await getPartners(locale)).filter((p) => p.logo);
+---
+
+<Edit aria-labelledby="partners-heading" data-section="partners">
+  <h2 slot="head" id="partners-heading" class="h2 t-paper" data-split>
+    {partners.heading}
+  </h2>
+  <p class="lede">{partners.body}</p>
+  {logos.length > 0 && (
+    <ul class="logo-row" role="list">
+      {logos.map((p) => (
+        <li>
+          <img
+            src={p.logo!.src}
+            alt={p.qualifier ? `${p.name} ${p.qualifier}` : p.name}
+            loading="lazy"
+          />
+        </li>
+      ))}
+    </ul>
+  )}
+</Edit>

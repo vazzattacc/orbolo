@@ -1,0 +1,19 @@
+---
+/** "Why it’s more than an idea" (FR-OPP-001): one paragraph with a photo. */
+import Edit from "@/components/ui/Edit.astro";
+import Figure from "@/components/ui/Figure.astro";
+import type { OpportunitiesPage } from "@/lib/opportunities/schema";
+
+interface Props {
+  proof: OpportunitiesPage["proof"];
+}
+const { proof } = Astro.props;
+---
+
+<Edit aria-labelledby="opp-proof-heading" data-section="proof">
+  <h2 slot="head" id="opp-proof-heading" class="h2 t-lime" data-split>
+    {proof.heading}
+  </h2>
+  <p class="lede">{proof.body}</p>
+  {proof.photo && <Figure photo={proof.photo} class="opp-proof__photo" />}
+</Edit>

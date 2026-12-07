@@ -50,6 +50,24 @@ const KEPT: Record<string, string> = {
 
 const sha256 = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
+// specs/006-site-restructure FR-IMG6-005 / research.md R13: the kept photos
+// 006 uses are copied into src/assets/photos so they go through the image
+// pipeline. Each copy must be the same file as its original.
+const COPIED = [
+  "shade-tree",
+  "nelore-herd",
+  "pasture-top",
+  "orbolo-walk",
+  "orbolo-cattle-shade",
+  "brahman-four",
+  "florian",
+  "gaucho-nelore",
+  "orbolo-gauchos",
+  "orbolo-herd",
+  "grazing-bright",
+  "orbolo-palms",
+];
+
 describe("kept images are byte-identical (FR-IMG-002)", () => {
   it.each(Object.entries(KEPT))("%s", (path, expected) => {
     expect(sha256(path)).toBe(expected);
@@ -67,5 +85,11 @@ describe("kept images are byte-identical (FR-IMG-002)", () => {
         expect(Object.keys(KEPT), `${dir}/${file} is not pinned`).toContain(`${dir}/${file}`);
       }
     }
+  });
+});
+
+describe("copies in the image pipeline are the same files (FR-IMG6-005)", () => {
+  it.each(COPIED)("%s", (name) => {
+    expect(sha256(`src/assets/photos/${name}.jpg`)).toBe(sha256(`public/images/site/${name}.jpg`));
   });
 });

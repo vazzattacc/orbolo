@@ -1,0 +1,17 @@
+---
+/** The "Apply for a seat" panel (FR-OPP-007), once per Opportunities page. */
+import { useI18n } from "@/i18n";
+import { getForms } from "@/lib/forms/forms-repository";
+import Panel from "./Panel.astro";
+import GatheringForm from "./GatheringForm.astro";
+
+const { locale } = useI18n(Astro.url);
+const forms = await getForms(locale);
+---
+
+<Panel id="panel-gathering" titleId="panel-gathering-title">
+  <h2 id="panel-gathering-title" class="h2 t-lime">
+    {forms.gathering.title}
+  </h2>
+  <GatheringForm prefix="gathering" labelledBy="panel-gathering-title" inPanel />
+</Panel>

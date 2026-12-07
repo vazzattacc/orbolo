@@ -36,3 +36,16 @@ Crop rectangles are in pixels of the original: left, top, width × height. "Full
 | `cow-grazing-wide.jpg` | `08` | 0, 2582, 6336 × 3960 | 2560 × 1600 | About band, landscape screens |
 
 Not used on the site: `00` (mockup), `01`, `02`, `03` (allowed only as the Home hero, OQ-D1), `04`, `07` (excluded), `10`.
+
+## Portrait crops of kept photos (added 2026-11-27, specs/006-site-restructure)
+
+Spec 006 uses some kept photos as page heroes. Their wide originals stay byte-identical in `public/images/site/` and are copied byte-identically into `src/assets/photos/` (FR-IMG6-005). For portrait phones each hero also gets a crop of that same photo, 2:3, full height, no resize, grading or retouching; sRGB JPEG, quality 90, metadata stripped, sharp 0.35.4. Crop rectangles are in pixels of the original: left, top, width × height.
+
+| Master | From | Crop of the original | Size (px) |
+|---|---|---|---|
+| `gaucho-nelore-tall.jpg` | `public/images/site/gaucho-nelore.jpg` | 396, 0, 889 × 1333 | 889 × 1333 |
+| `orbolo-palms-tall.jpg` | `public/images/site/orbolo-palms.jpg` | 389, 0, 623 × 934 | 623 × 934 |
+| `shade-tree-tall.jpg` | `public/images/site/shade-tree.jpg` | 590, 0, 801 × 1201 | 801 × 1201 |
+| `pasture-top-tall.jpg` | `public/images/site/pasture-top.jpg` | 501, 0, 999 × 1498 | 999 × 1498 |
+| `brahman-four-tall.jpg` | `public/images/site/brahman-four.jpg` | 427, 0, 1067 × 1600 | 1067 × 1600 |
+| `orbolo-walk-tall.jpg` | `public/images/site/orbolo-walk.jpg` | 128, 0, 500 × 750 | 500 × 750 |

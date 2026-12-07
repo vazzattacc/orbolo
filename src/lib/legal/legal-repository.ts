@@ -1,4 +1,4 @@
-import { getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 export interface LegalDocument {
   sourceUrl: string;
@@ -17,8 +17,12 @@ export interface LegalDocument {
  * there is nothing a caller should do with `approved: false` except treat
  * it exactly like "doesn't exist" (spec 003 R5).
  */
-export async function getLegalDocument(kind: "privacy" | "terms"): Promise<LegalDocument | undefined> {
-  const entry = await getEntry("legal", kind);
+export async function getLegalDocument(
+  kind: "privacy" | "terms" | "imprint",
+): Promise<LegalDocument | undefined> {
+  // getCollection, not getEntry: a missing document is expected (Imprint has
+  // none yet) and getEntry would log a warning for it on every page build
+  const entry = (await getCollection("legal")).find((e) => e.id === kind);
   if (!entry || !entry.data.approved) return undefined;
 
   return {

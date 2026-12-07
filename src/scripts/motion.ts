@@ -4,6 +4,8 @@
  * settle/parallax as they scroll, staggered entrances, a nav that steps out
  * of the way while reading, and the contact page's mouse trail.
  *
+ * The partner band's motion and Pause/Play button are set up here too.
+ *
  * Everything here is progressive enhancement — markup is fully readable
  * without it. Reveals animate opacity only (never visibility/display), so
  * content stays in the accessibility tree and counts as visible before it
@@ -30,6 +32,14 @@ if (!reduce) {
   gsap.ticker.add((t) => lenis?.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+
+// specs/006-site-restructure FR-CON-007: smooth scrolling stops while a panel
+// is open (src/scripts/panels.ts) and resumes when it closes.
+document.addEventListener("orbolo:panel", (event) => {
+  const open = (event as CustomEvent<{ open: boolean }>).detail?.open;
+  if (open) lenis?.stop();
+  else lenis?.start();
+});
 
 let ctx: gsap.Context | null = null;
 let splits: SplitText[] = [];
@@ -61,16 +71,46 @@ function initAnchors() {
   if (!lenis) return;
   const onClick = (e: MouseEvent) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!a) return;
+    // error-summary links move focus at once (src/scripts/forms.ts), never a smooth scroll
+    if (!a || a.hasAttribute("data-form-field")) return;
     const id = a.getAttribute("href")!;
     const el = id.length > 1 ? document.querySelector<HTMLElement>(id) : null;
     if (!el) return;
     e.preventDefault();
-    lenis!.scrollTo(el, { duration: 1.4 });
+    // honour the target's scroll-margin-top, so it lands below the fixed menu
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    lenis!.scrollTo(el, { duration: 1.4, offset: -margin });
     history.replaceState(null, "", id);
   };
-  document.addEventListener("click", onClick);
-  teardown.push(() => document.removeEventListener("click", onClick));
+  // capture phase: before Astro's router, whose native jump to the anchor
+  // would otherwise run first and leave Lenis measuring from the wrong place
+  document.addEventListener("click", onClick, true);
+  teardown.push(() => document.removeEventListener("click", onClick, true));
+}
+
+// ---------- partner band (specs/006-site-restructure FR-A11Y6-004): it moves
+// only when motion is allowed and this script runs; one visible button
+// switches between Pause and Play (no aria-pressed, MWG motion guide). Hover
+// and focus inside also stop it (global.css). ----------
+function initPartnerBand() {
+  if (reduce) return;
+  document.querySelectorAll<HTMLElement>("[data-partner-band]").forEach((band) => {
+    const toggle = band.querySelector<HTMLButtonElement>("[data-band-toggle]");
+    if (!toggle) return;
+    const label = (paused: boolean) =>
+      (toggle.textContent = (paused ? toggle.dataset.play : toggle.dataset.pause) ?? "");
+    band.setAttribute("data-moving", "");
+    band.removeAttribute("data-paused");
+    label(false);
+    toggle.hidden = false;
+    const onClick = () => {
+      const paused = !band.hasAttribute("data-paused");
+      band.toggleAttribute("data-paused", paused);
+      label(paused);
+    };
+    toggle.addEventListener("click", onClick);
+    teardown.push(() => toggle.removeEventListener("click", onClick));
+  });
 }
 
 function initSplits() {
@@ -214,11 +254,14 @@ function init() {
     lenis.start();
     lenis.resize();
     const target = location.hash.length > 1 ? document.querySelector<HTMLElement>(location.hash) : null;
-    lenis.scrollTo(target ?? window.scrollY, { immediate: true, force: true });
+    // a page opened at an anchor lands below the fixed menu (its scroll-margin-top)
+    const margin = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
+    lenis.scrollTo(target ?? window.scrollY, { immediate: true, force: true, offset: -margin });
   }
   initNav();
   initAnchors();
   initTrail();
+  initPartnerBand();
   ctx = gsap.context(() => {
     initScrollMotion();
   });

@@ -1,0 +1,63 @@
+---
+/**
+ * "I'm in" (FR-OPP-005): name and email for one project. Used once in the
+ * panel (the script sets the project) and once per card inside <noscript>
+ * (research R8), so it works without JavaScript.
+ */
+import { useI18n } from "@/i18n";
+import { getForms, getFormGate } from "@/lib/forms/forms-repository";
+import { FIELDS, LIMITS } from "@/lib/forms/rules";
+import FormShell from "./FormShell.astro";
+import Field from "./Field.astro";
+
+interface Props {
+  prefix: string;
+  /** The project's id; empty in the panel until a card's button opens it. */
+  projectId: string;
+  labelledBy?: string;
+  label?: string;
+  inPanel?: boolean;
+}
+
+const { prefix, projectId, labelledBy, label, inPanel = false } = Astro.props;
+const { locale } = useI18n(Astro.url);
+const forms = await getForms(locale);
+const gate = await getFormGate();
+const messages = {
+  fields: FIELDS.interest,
+  errors: { name: forms.errors.name, email: forms.errors.email },
+};
+---
+
+<FormShell
+  type="interest"
+  prefix={prefix}
+  gate={gate}
+  forms={forms}
+  labelledBy={labelledBy}
+  label={label}
+  sendLabel={forms.interest.button}
+  success={forms.interest.success}
+  messages={messages}
+  hidden={{ projectId }}
+  page="/opportunities"
+>
+  <Field
+    prefix={prefix}
+    name="name"
+    label={forms.interest.fields.name}
+    required
+    maxlength={LIMITS.name.max}
+    autocomplete="name"
+    autofocus={inPanel}
+  />
+  <Field
+    prefix={prefix}
+    name="email"
+    type="email"
+    label={forms.interest.fields.email}
+    required
+    maxlength={LIMITS.email.max}
+    autocomplete="email"
+  />
+</FormShell>

@@ -1,0 +1,35 @@
+---
+/**
+ * "How it fits together" (FR-ABOUT-002): the four parts as an ordered list of
+ * links in reading order: Capital, Production, Markets, and Education at the
+ * heart. That list is the picture's text equivalent; from 992 px CSS lays it
+ * out as a ring with Education in the middle. Production and Education link
+ * to the "Prefer land?" block and the Education card (OQ-006-A1).
+ */
+import { useI18n } from "@/i18n";
+import type { AboutPage } from "@/lib/about/schema";
+
+interface Props {
+  pillars: AboutPage["pillars"];
+}
+const { pillars } = Astro.props;
+const { path } = useI18n(Astro.url);
+---
+
+<section class="sec sec--rule cycle" aria-labelledby="pillars-heading" data-section="pillars">
+  <div class="cycle__text">
+    <h2 id="pillars-heading" class="h2 t-paper" data-split>
+      {pillars.heading}
+    </h2>
+    <p class="lede">{pillars.intro}</p>
+  </div>
+  <ol class="cycle__ring" aria-labelledby="pillars-heading">
+    {pillars.parts.map((part, i) => (
+      <li class={`cycle__part cycle__part--${i + 1}`}>
+        <a href={path(part.href)} class="cycle__link">
+          {part.label}
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

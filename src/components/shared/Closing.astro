@@ -1,0 +1,35 @@
+---
+/**
+ * A page's closing call to action: the line, its button, and the photo
+ * collage when the content names one, and an optional line with a link
+ * after the button. The working label "Closing" is never shown
+ * (FR-GEN6-008); the line itself heads the section.
+ */
+import CtaCollage from "@/components/ui/CtaCollage.astro";
+import ActionBtn from "@/components/ui/ActionBtn.astro";
+import Btn from "@/components/ui/Btn.astro";
+import type { Closing } from "@/lib/shared/schemas";
+
+interface Props {
+  closing: Closing;
+  /** A line with a link after the button (Markets' "Want to own the herd behind the beef? Capital"). */
+  next?: { text: string; label: string; href: string };
+}
+
+const { closing, next } = Astro.props;
+---
+
+<CtaCollage photos={closing.photos} aria-labelledby="closing-line" data-section="closing">
+  <h2 id="closing-line" class="h2 t-lime closing__line" data-split>
+    {closing.line}
+  </h2>
+  <Fragment slot="buttons">
+    <ActionBtn action={closing.cta} variant="light" />
+    {next && (
+      <p class="closing__next">
+        <span>{next.text}</span>
+        <Btn href={next.href} label={next.label} variant="paper" />
+      </p>
+    )}
+  </Fragment>
+</CtaCollage>

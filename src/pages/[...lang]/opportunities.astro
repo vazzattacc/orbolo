@@ -1,0 +1,50 @@
+---
+import { useI18n } from "@/i18n";
+import Layout from "@/components/Layout.astro";
+import Hero from "@/components/shared/Hero.astro";
+import Edit from "@/components/ui/Edit.astro";
+import StepList from "@/components/ui/StepList.astro";
+import StackBox from "@/components/ui/StackBox.astro";
+import Projects from "@/components/opportunities/Projects.astro";
+import Proof from "@/components/opportunities/Proof.astro";
+import InterestPanel from "@/components/forms/InterestPanel.astro";
+import GatheringPanel from "@/components/forms/GatheringPanel.astro";
+import Gatherings from "@/components/opportunities/Gatherings.astro";
+import BringSomething from "@/components/opportunities/BringSomething.astro";
+import Closing from "@/components/shared/Closing.astro";
+import { getOpportunitiesPage } from "@/lib/opportunities/opportunities-repository";
+import { staticPathsFor } from "@/lib/site/published-locales";
+
+// Opportunities in deck order (FR-OPP-001, contracts/pages-ui.md).
+export const getStaticPaths = () => staticPathsFor("/opportunities");
+const { locale } = useI18n(Astro.url);
+const page = await getOpportunitiesPage(locale);
+---
+
+<Layout>
+  <Hero {...page.hero} actions={[page.hero.cta]} />
+
+  <section class="sec sec--rule opp-steps" aria-labelledby="steps-heading" data-section="steps">
+    <h2 id="steps-heading" class="h2 t-paper" data-split>
+      {page.steps.heading}
+    </h2>
+    <StepList steps={page.steps.items} variant="line" />
+  </section>
+
+  <Projects roadmap={page.roadmap} />
+
+  <Edit aria-labelledby="early-heading" data-section="early">
+    <h2 slot="head" id="early-heading" class="h2 t-paper" data-split>
+      {page.early.heading}
+    </h2>
+    <StackBox items={page.early.stack} closing={page.early.price} />
+  </Edit>
+
+  <Proof proof={page.proof} />
+  <Gatherings gatherings={page.gatherings} />
+  <BringSomething join={page.join} />
+  <Closing closing={page.closing} />
+
+  <InterestPanel />
+  <GatheringPanel />
+</Layout>

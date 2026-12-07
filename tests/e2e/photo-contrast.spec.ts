@@ -12,21 +12,8 @@ import { measureTextContrast, type ContrastSample } from "./support/photo-contra
 // share the PhotoHero shell, so their shade changed too.
 test.use({ reducedMotion: "reduce" });
 
-const PAGES = [
-  "/",
-  "/invest",
-  "/beef",
-  "/land",
-  "/about",
-  "/contact",
-  "/404",
-  "/es",
-  "/es/invest",
-  "/es/beef",
-  "/es/land",
-  "/es/about",
-  "/es/contact",
-];
+// specs/006-site-restructure: the new pages; Spanish pages are not built.
+const PAGES = ["/", "/capital", "/markets", "/opportunities", "/about", "/media", "/contact", "/404"];
 const SIZES = [
   { name: "390", width: 390, height: 844 },
   { name: "1440", width: 1440, height: 900 },
@@ -64,21 +51,10 @@ for (const size of SIZES) {
   });
 }
 
-// Automated accessibility checks on the five photo pages (SC-011). axe cannot
+// Automated accessibility checks on every photo page (SC-011). axe cannot
 // see text over images, which is what the sampler above is for; it guards
 // everything else. Colour contrast over photos is therefore left to the sampler.
-for (const route of [
-  "/",
-  "/invest",
-  "/beef",
-  "/land",
-  "/about",
-  "/es",
-  "/es/invest",
-  "/es/beef",
-  "/es/land",
-  "/es/about",
-]) {
+for (const route of PAGES) {
   test(`${route}: axe reports no WCAG 2.2 AA violations`, async ({ page }) => {
     await page.goto(route);
     await page.locator("[data-split].is-ready").first().waitFor();

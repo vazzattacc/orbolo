@@ -1,0 +1,25 @@
+---
+/**
+ * A native disclosure (FR-A11Y6-002): keyboard operable, open state exposed,
+ * content in the DOM and findable by in-page search while closed. Each one
+ * opens and closes on its own (no `name`, FR-HOME-006). No heading goes
+ * inside the summary: screen readers that expose it as a button drop it
+ * (MWG accordion guide).
+ */
+interface Props {
+  summary: string;
+  class?: string;
+}
+
+const { summary, class: className } = Astro.props;
+---
+
+<details class:list={["disclosure", className]}>
+  <summary>
+    <span class="faq__q">{summary}</span>
+    <span class="faq__icon" aria-hidden="true"></span>
+  </summary>
+  <div class="faq__answer">
+    <slot />
+  </div>
+</details>

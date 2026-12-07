@@ -1,6 +1,8 @@
 ---
+// Unused since spec 006 (no numbers in the copy deck); kept for OQ-006-G3.
 import { getMetric } from "@/lib/metrics/metrics-repository";
 import { useI18n } from "@/i18n";
+import { getSite } from "@/lib/site/site-repository";
 
 interface Props {
   metricKey: string;
@@ -12,7 +14,8 @@ interface Props {
 
 const { metricKey, prefix, suffix } = Astro.props;
 const metric = await getMetric(metricKey);
-const { t } = useI18n(Astro.url);
+const { locale } = useI18n(Astro.url);
+const { metric: labels } = await getSite(locale);
 ---
 
 {
@@ -21,11 +24,11 @@ const { t } = useI18n(Astro.url);
       {prefix}
       <strong>
         {metric.value}
-        {metric.unit && ` ${t.metric.units[metric.unit] ?? metric.unit}`}
+        {metric.unit && ` ${labels.units[metric.unit] ?? metric.unit}`}
       </strong>
       {suffix}
       <span class="metric__asof" title={metric.sourceDocumentRef}>
-        ({t.metric.asOf} {metric.asOfDate})
+        ({labels.asOf} {metric.asOfDate})
       </span>
     </span>
   )

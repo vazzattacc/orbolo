@@ -1,27 +1,24 @@
 import { getCollection } from "astro:content";
 
 export interface PageMeta {
+  id: string;
   route: string;
-  description: string;
+  title: string;
+  description?: string;
   indexable: boolean;
 }
 
 /**
- * Sole consumer of the `pageMeta` content collection. Looks up by `route`
- * (not the collection's internal `id`) since every caller already has
- * Astro.url.pathname on hand. Returns `undefined` if no entry exists for
- * that route — callers MUST still render the page (never block on missing
- * metadata), though every *shipped* page is expected to have an entry
- * (SC-002).
+ * Sole consumer of the `pageMeta` content collection. Looks up by `route`,
+ * since every caller has Astro.url.pathname. Returns `undefined` for an
+ * unknown route; callers still render the page.
  */
 export async function getPageMeta(route: string): Promise<PageMeta | undefined> {
   const entries = await getCollection("pageMeta");
-  const entry = entries.find((e) => e.data.route === route);
-  if (!entry) return undefined;
+  return entries.find((e) => e.data.route === route)?.data;
+}
 
-  return {
-    route: entry.data.route,
-    description: entry.data.description,
-    indexable: entry.data.indexable,
-  };
+/** All entries, for the sitemap and the published-locale check. */
+export async function getAllPageMeta(): Promise<PageMeta[]> {
+  return (await getCollection("pageMeta")).map((e) => e.data);
 }
